@@ -6,8 +6,6 @@ title = 'Installation'
 
 
 
-## 部署脚本： https://gitee.com/MLcore-Engine/ai-infra-deploy
-
 ## update core
 
 ```bash

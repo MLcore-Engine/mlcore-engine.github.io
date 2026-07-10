@@ -185,6 +185,210 @@ table {
   background: #d97706;
 }
 
+/* 技术作品集首页 */
+.hero-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 28px;
+  align-items: center;
+  padding: 28px;
+  margin: 8px 0 28px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #06b6d4 100%);
+  color: #ffffff;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22);
+}
+
+.hero-panel h1 {
+  color: #ffffff !important;
+  margin: 0 0 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  font-size: clamp(30px, 5vw, 54px) !important;
+  line-height: 1.12 !important;
+}
+
+.hero-subtitle,
+.hero-panel p {
+  color: rgba(255,255,255,0.88) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+}
+
+.eyebrow {
+  margin: 0 0 12px !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 14px !important;
+  color: #bfdbfe !important;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.hero-actions a {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.26);
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+}
+
+.hero-card {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+}
+
+.hero-avatar {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 999px;
+  border: 3px solid rgba(255,255,255,0.7);
+  margin: 0 0 8px !important;
+}
+
+.hero-card strong { color: #fff; font-size: 22px; }
+.hero-card span { color: #dbeafe; font-size: 16px; }
+.hero-card small { color: #bfdbfe; line-height: 1.5; }
+
+.capability-grid,
+.project-grid,
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 18px 0 30px;
+}
+
+.capability-card,
+.project-card,
+.timeline-card,
+.learning-path > div {
+  border: 1px solid rgba(30, 64, 175, 0.14);
+  border-radius: 14px;
+  padding: 18px;
+  background: #fffdf7;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.capability-label,
+.project-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #2563eb;
+  font-family: 'JetBrains Mono', Consolas, Monaco, monospace !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.capability-card h3,
+.project-card h3,
+.timeline-card h3 {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  font-size: 24px !important;
+  margin: 0 0 8px !important;
+  color: #0f172a !important;
+}
+
+.capability-card p,
+.project-card p,
+.timeline-card p,
+.learning-path span {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.75 !important;
+  color: #475569 !important;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  color: #0f172a !important;
+  text-decoration: none !important;
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.38);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.11);
+  text-decoration: none !important;
+}
+
+.project-card-featured {
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+}
+
+.tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.tech-row span {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: #e0f2fe;
+  color: #075985;
+  font-family: 'JetBrains Mono', Consolas, Monaco, monospace !important;
+  font-size: 12px !important;
+  font-weight: 700;
+}
+
+.tech-row-block { margin: 18px 0; }
+
+.timeline-card h3 span {
+  display: block;
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.learning-path {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 28px;
+}
+
+.learning-path > div {
+  display: grid;
+  gap: 4px;
+  border-left: 5px solid #2563eb;
+}
+
+.learning-path strong {
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  font-size: 18px;
+}
+
+.site-nav-card-projects .site-nav-mark { background: #0f172a; }
+.site-nav-card-go .site-nav-mark { background: #0891b2; }
+.site-nav-card-alg .site-nav-mark { background: #db2777; }
+
+@media screen and (max-width: 760px) {
+  .hero-panel {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
 @media screen and (max-width: 620px) {
   .site-nav-grid {
     grid-template-columns: 1fr;

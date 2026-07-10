@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>算法题 on 高新 | AI平台开发工程师</title><link>https://mlcore-engine.github.io/algorithm/</link><description>Recent content in 算法题 on 高新 | AI平台开发工程师</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sun, 29 Jun 2025 16:46:06 +0800</lastBuildDate><atom:link href="https://mlcore-engine.github.io/algorithm/index.xml" rel="self" type="application/rss+xml"/><item><title>股票交易动态规划总结</title><link>https://mlcore-engine.github.io/algorithm/stock_dp/</link><pubDate>Sun, 29 Jun 2025 16:32:01 +0800</pubDate><guid>https://mlcore-engine.github.io/algorithm/stock_dp/</guid><description>&lt;hr>
-&lt;h2 id="通用-dp-框架">通用 DP 框架&lt;/h2>
-&lt;p>对任意第 &lt;code>i&lt;/code> 天（0 ≤ i &amp;lt; n）、已完成 &lt;code>j&lt;/code> 次交易（j 为卖出次数，0 ≤ j ≤ k）、持股状态 &lt;code>s&lt;/code>（0 = 未持有，1 = 持有），定义：&lt;/p>
-&lt;pre tabindex="0">&lt;code>dp[i][j][0] = 第 i 天结束时，进行了 ≤ j 次卖出操作，且当前不持股时的最大收益
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Algorithms on 高新 | AI Infra / LLM Systems Engineer</title><link>https://mlcore-engine.github.io/algorithm/</link><description>Recent content in Algorithms on 高新 | AI Infra / LLM Systems Engineer</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sun, 29 Jun 2025 16:46:06 +0800</lastBuildDate><atom:link href="https://mlcore-engine.github.io/algorithm/index.xml" rel="self" type="application/rss+xml"/><item><title>股票交易动态规划总结</title><link>https://mlcore-engine.github.io/algorithm/stock_dp/</link><pubDate>Sun, 29 Jun 2025 16:32:01 +0800</pubDate><guid>https://mlcore-engine.github.io/algorithm/stock_dp/</guid><description>&lt;hr&gt;
+&lt;h2 id="通用-dp-框架"&gt;通用 DP 框架&lt;/h2&gt;
+&lt;p&gt;对任意第 &lt;code&gt;i&lt;/code&gt; 天（0 ≤ i &amp;lt; n）、已完成 &lt;code&gt;j&lt;/code&gt; 次交易（j 为卖出次数，0 ≤ j ≤ k）、持股状态 &lt;code&gt;s&lt;/code&gt;（0 = 未持有，1 = 持有），定义：&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;dp[i][j][0] = 第 i 天结束时，进行了 ≤ j 次卖出操作，且当前不持股时的最大收益
 dp[i][j][1] = 第 i 天结束时，进行了 ≤ j 次卖出操作，且当前持股时的最大收益
-&lt;/code>&lt;/pre>&lt;ul>
-&lt;li>
-&lt;p>一次完整交易 = 一次买入 + 一次卖出，我们把卖出次数纳入 j。&lt;/p></description></item><item><title>string类题目</title><link>https://mlcore-engine.github.io/algorithm/strings/</link><pubDate>Sat, 19 Apr 2025 12:00:43 +0800</pubDate><guid>https://mlcore-engine.github.io/algorithm/strings/</guid><description>&lt;h2 id="-go语言实现字符串题目的知识点图谱">🧠 Go语言实现字符串题目的「知识点图谱」&lt;/h2>
-&lt;pre tabindex="0">&lt;code>字符串处理
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;一次完整交易 = 一次买入 + 一次卖出，我们把卖出次数纳入 j。&lt;/p&gt;</description></item><item><title>string类题目</title><link>https://mlcore-engine.github.io/algorithm/strings/</link><pubDate>Sat, 19 Apr 2025 12:00:43 +0800</pubDate><guid>https://mlcore-engine.github.io/algorithm/strings/</guid><description>&lt;h2 id="-go语言实现字符串题目的知识点图谱"&gt;🧠 Go语言实现字符串题目的「知识点图谱」&lt;/h2&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;字符串处理
 │
 ├── 1. 基础操作类
 │ ├── 去空格 / 提取单词
@@ -42,9 +42,9 @@ dp[i][j][1] = 第 i 天结束时，进行了 ≤ j 次卖出操作，且当前�
  ├── 28. Implement strStr()
  ├── 686. Repeated String Match
  └── 336. Palindrome Pairs
-&lt;/code>&lt;/pre>&lt;hr>
-&lt;h2 id="-每类代表题目详解">🧩 每类代表题目详解&lt;/h2>
-&lt;h3 id="-1-基础操作类">✅ 1. 【基础操作类】&lt;/h3>
-&lt;p>&lt;strong>58. Length of Last Word&lt;/strong>&lt;/p></description></item><item><title>动态规划问题</title><link>https://mlcore-engine.github.io/algorithm/dynamic-programmnig/</link><pubDate>Thu, 10 Apr 2025 10:21:50 +0800</pubDate><guid>https://mlcore-engine.github.io/algorithm/dynamic-programmnig/</guid><description>&lt;h3 id="动态规划几个场景问题和理解">动态规划几个场景问题和理解&lt;/h3>
-&lt;h4 id="动态规划问题的本质">动态规划问题的本质&lt;/h4>
-&lt;p>动态规划（Dynamic Programming, DP）是一种通过将复杂问题分解为更小的子问题来解决优化问题的算法策略。它在计算机科学中应用广泛，尤其是在需要寻找最优解的场景中。动态规划的核心思想是通过存储子问题的解来避免重复计算，从而提高效率。以下将详细讲解动态规划的本质、在计算机体系架构中的运行方式、状态转移的本质，并通过具体例子帮助理解，最后从底层原理彻底阐释。&lt;/p></description></item></channel></rss>
+&lt;/code&gt;&lt;/pre&gt;&lt;hr&gt;
+&lt;h2 id="-每类代表题目详解"&gt;🧩 每类代表题目详解&lt;/h2&gt;
+&lt;h3 id="-1-基础操作类"&gt;✅ 1. 【基础操作类】&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;58. Length of Last Word&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>动态规划问题</title><link>https://mlcore-engine.github.io/algorithm/dynamic-programmnig/</link><pubDate>Thu, 10 Apr 2025 10:21:50 +0800</pubDate><guid>https://mlcore-engine.github.io/algorithm/dynamic-programmnig/</guid><description>&lt;h3 id="动态规划几个场景问题和理解"&gt;动态规划几个场景问题和理解&lt;/h3&gt;
+&lt;h4 id="动态规划问题的本质"&gt;动态规划问题的本质&lt;/h4&gt;
+&lt;p&gt;动态规划（Dynamic Programming, DP）是一种通过将复杂问题分解为更小的子问题来解决优化问题的算法策略。它在计算机科学中应用广泛，尤其是在需要寻找最优解的场景中。动态规划的核心思想是通过存储子问题的解来避免重复计算，从而提高效率。以下将详细讲解动态规划的本质、在计算机体系架构中的运行方式、状态转移的本质，并通过具体例子帮助理解，最后从底层原理彻底阐释。&lt;/p&gt;</description></item></channel></rss>
