@@ -10,8 +10,8 @@ description: "AI 平台工程、Kubernetes 控制器、LLM 训练与推理系统
     <h1>把 AI 平台工程、Kubernetes 控制器和 LLM 训练系统拆开、实现、讲清楚。</h1>
     <p class="hero-subtitle">我关注的不是“调用一个模型接口”，而是从 GPU / 容器 / 控制器 / 训练算法 / 推理服务到真实产品闭环的工程链路。</p>
     <div class="hero-actions">
-      <a href="/projects/">看项目作品集</a>
-      <a href="/ai-systems/">看 LLM Systems 笔记</a>
+      <a href="/ai-systems/">看 AI Systems 路线</a>
+      <a href="/ai-systems/rl-tutorial/">看强化学习教程</a>
       <a href="/kubernetes/">看 Kubernetes 实践</a>
     </div>
   </div>
@@ -48,7 +48,7 @@ description: "AI 平台工程、Kubernetes 控制器、LLM 训练与推理系统
   </div>
 </div>
 
-## 代表项目
+## 学习路线与技术深度
 
 <div class="project-grid">
   <a class="project-card project-card-featured" href="/ai-systems/rl-tutorial/">
@@ -58,25 +58,25 @@ description: "AI 平台工程、Kubernetes 控制器、LLM 训练与推理系统
     <div class="tech-row"><span>RL</span><span>Bellman</span><span>PPO</span><span>GAE</span><span>GRPO</span><span>PyTorch</span></div>
   </a>
 
-  <a class="project-card" href="/projects/learn-english-player/">
-    <span class="project-kicker">Product Engineering · LLM App</span>
-    <h3>LEP: Learn English Player</h3>
-    <p>一个“看视频学英语”的 Electron 桌面应用：本地视频播放、字幕交互、OCR 硬字幕识别、StepFun LLM 解释、TTS、SQLite 生词库与 SM-2 间隔复习。</p>
-    <div class="tech-row"><span>Electron</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>Vision API</span></div>
-  </a>
-
-  <a class="project-card" href="/projects/go-listwatch/">
-    <span class="project-kicker">Kubernetes · Controller Internals</span>
-    <h3>go-listwatch</h3>
-    <p>用可运行实验拆解 Kubernetes 控制器数据流：raw LIST/WATCH、Reflector、DeltaFIFO、Indexer、SharedInformer、workqueue、client-go/operator-runtime。</p>
-    <div class="tech-row"><span>Go</span><span>client-go</span><span>Informer</span><span>Operator</span></div>
-  </a>
-
   <a class="project-card" href="/ai-systems/minimind-training-notes/">
-    <span class="project-kicker">LLM Training Notes · Not Original Project</span>
+    <span class="project-kicker">LLM Training · Code Reading</span>
     <h3>MiniMind 训练链路学习笔记</h3>
     <p>基于 MiniMind 源码做学习和复现笔记，串起 pretrain、SFT、DPO、GRPO、PPO 的目标函数、mask、rollout、advantage 与代码锚点。</p>
-    <div class="tech-row"><span>PyTorch</span><span>RLHF</span><span>GRPO</span><span>PPO</span><span>CUDA</span></div>
+    <div class="tech-row"><span>PyTorch</span><span>RLHF</span><span>GRPO</span><span>PPO</span><span>Loss Mask</span></div>
+  </a>
+
+  <a class="project-card" href="/transformer/">
+    <span class="project-kicker">Transformer · Inference</span>
+    <h3>Transformer 与推理优化</h3>
+    <p>把 logits、entropy、采样参数、attention、KV Cache、量化和推理调度放到同一条系统链路里理解。</p>
+    <div class="tech-row"><span>Attention</span><span>Sampling</span><span>KV Cache</span><span>Quantization</span></div>
+  </a>
+
+  <a class="project-card" href="/kubernetes/">
+    <span class="project-kicker">Cloud Native · Control Plane</span>
+    <h3>Kubernetes 控制器主线</h3>
+    <p>从对象模型、LIST/WATCH、Informer、workqueue 到 Operator reconcile，服务于 AI 平台里的训练、推理和资源调度。</p>
+    <div class="tech-row"><span>Kubernetes</span><span>client-go</span><span>Informer</span><span>Operator</span></div>
   </a>
 </div>
 
@@ -112,25 +112,29 @@ description: "AI 平台工程、Kubernetes 控制器、LLM 训练与推理系统
 ## 知识库导航
 
 <div class="site-nav-grid">
-  <a class="site-nav-card site-nav-card-projects" href="/projects/">
-    <span class="site-nav-mark">PRJ</span>
-    <span class="site-nav-copy"><strong>Projects</strong><span>项目作品集：产品工程、K8s 控制器、AI Infra 实验</span></span>
-  </a>
   <a class="site-nav-card site-nav-card-ml" href="/ai-systems/">
     <span class="site-nav-mark">LLM</span>
-    <span class="site-nav-copy"><strong>AI Systems</strong><span>LLM 训练、Transformer、RLHF 与推理系统笔记</span></span>
+    <span class="site-nav-copy"><strong>AI Systems</strong><span>LLM 训练、Transformer、RLHF 与推理系统主线</span></span>
   </a>
   <a class="site-nav-card site-nav-card-k8s" href="/kubernetes/">
     <span class="site-nav-mark">K8s</span>
-    <span class="site-nav-copy"><strong>Kubernetes</strong><span>云原生平台、控制器机制、集群部署实践</span></span>
+    <span class="site-nav-copy"><strong>Kubernetes</strong><span>云原生平台、控制器机制、AI 平台资源抽象</span></span>
   </a>
   <a class="site-nav-card site-nav-card-go" href="/golang/">
     <span class="site-nav-mark">Go</span>
-    <span class="site-nav-copy"><strong>Go & Systems</strong><span>Go 语言、并发、内存、网络与系统编程底座</span></span>
+    <span class="site-nav-copy"><strong>Go & Systems</strong><span>Go 语言、并发、网络与系统编程底座</span></span>
+  </a>
+  <a class="site-nav-card site-nav-card-cs" href="/linux_foundation/">
+    <span class="site-nav-mark">CS</span>
+    <span class="site-nav-copy"><strong>Linux & CS</strong><span>Linux、操作系统、Git、TypeScript、Electron 基础</span></span>
   </a>
   <a class="site-nav-card site-nav-card-alg" href="/algorithm/">
     <span class="site-nav-mark">ALG</span>
-    <span class="site-nav-copy"><strong>Algorithms</strong><span>工程算法、动态规划、图、队列与模型系统基础</span></span>
+    <span class="site-nav-copy"><strong>Algorithms</strong><span>动态规划、字符串、队列、复杂度与工程类比</span></span>
+  </a>
+  <a class="site-nav-card site-nav-card-projects" href="/projects/">
+    <span class="site-nav-mark">PRJ</span>
+    <span class="site-nav-copy"><strong>Projects</strong><span>可运行工程实践与复盘，不展示未完成实验</span></span>
   </a>
 </div>
 

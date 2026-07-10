@@ -1,45 +1,32 @@
 ---
-title: "Linux基础"
-date: 2024-04-03
-weight: 6
-description: "Linux操作系统基础与常用命令"
+title: "Linux & CS Foundation"
+date: 2026-07-10
+weight: 4
+description: "Linux、操作系统、网络、Git、TypeScript/Electron 与工程基础"
 ---
 
-Linux 是程序员的必修课程。作为一个合格的程序员，需要理解 Linux 的基础概念和常用命令。以下是一些核心概念以及二三十个常用到的命令：
+这个栏目合并 Linux 基础和通用 CS 工程底座。对 AI 平台和云原生工程来说，Linux、网络、进程、文件系统、Git 和桌面端进程模型都是后续学习 Kubernetes、Go 控制器和 Electron 应用的前置能力。
 
+## 推荐学习路线
 
-### 进程管理
-- 进程调度（Process Scheduling）：CPU 时间片分配机制
-- 进程状态：运行、就绪、阻塞等状态转换
-- 进程间通信（IPC）：管道、信号、共享内存等
+<div class="learning-path">
+  <div><strong>1. Linux 日常操作</strong><span>文件、进程、网络、磁盘、日志、权限、systemd、常用排障命令。</span></div>
+  <div><strong>2. 操作系统与网络</strong><span>进程调度、虚拟内存、IPC、Socket、路由、防火墙、cgroups、namespace。</span></div>
+  <div><strong>3. Git 与工程协作</strong><span>忽略文件、分支、提交、rebase、冲突处理、远程同步。</span></div>
+  <div><strong>4. TypeScript / Electron</strong><span>类型系统、主进程/渲染进程、IPC、安全边界和本地应用工程。</span></div>
+</div>
 
-### 文件系统
-- inode：文件元数据存储机制
-- 文件权限：读（r）、写（w）、执行（x）权限管理
-- 文件系统层次：ext4、XFS、Btrfs 等
+## 当前入口
 
-### 系统监控
-- inotify：文件系统事件监控机制
-- systemd：系统和服务管理器
-- cgroups：资源限制和隔离
+- [50 个常用 Linux 命令](/linux_foundation/linux-commands/)
+- [Linux Common](/linux_foundation/linux-common/)
+- [Git Crash Course](/learn_cs/git-crash-course/)
+- [TypeScript 基础](/learn_cs/react-electron/ts-foundation/)
+- [Electron IPC 基础](/learn_cs/react-electron/ipc/)
 
-### 网络
-- Socket 编程：网络通信基础
-- iptables：防火墙规则管理
-- 网络协议栈：TCP/IP 实现
+## 需要补强
 
-### 内存管理
-- 虚拟内存：物理内存和交换空间
-- 内存分页：页表和地址转换
-- OOM（Out of Memory）处理机制
-
-### 常用命令
-
-| 1.dmesg | 2.dd             | 3.tcpdump  | 4.ss           | 5.top                | 6.du                 |
-| ------- | ---------------- | ---------- | -------------- | -------------------- | -------------------- |
-| 7.iperf | 8.find           | 9.awk      | 10.sed         | 11.grep              | 12.route             |
-| 13.ip   | 14.lsof/fuser    | 15.netstat | 16.rpm         | 17.dpkg              | 18.diff              |
-| 19.ps   | 20.kill          | 21.unset   | 22.EOF >>      | 23.特殊符号: % $ # & | 24.until             |
-| 25.cut  | 26.vmstat/mpstat | 27.free    | 28.curl & wget | 29.iptables          | 30.nmap              |
-| 31.jq   | 32.sort          | 33.strace  | 34.uptime      | 35.iostat            | 36.sysctl/modelprobe |
-| 37.sar  | 38.brctl         | 39.bridge  |                |                      |                      |
+1. 把 Linux 命令按排障场景重排：CPU、内存、磁盘、网络、容器、系统服务。
+2. 把 IPC 内容和 Electron IPC 做一次对照：OS IPC 是机制，Electron IPC 是应用边界。
+3. 增加 namespace / cgroup / overlayfs 与容器运行时的连接。
+4. 增加一篇“从一次线上排障看 Linux 命令组合”的实战笔记。

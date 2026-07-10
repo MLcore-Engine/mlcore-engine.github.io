@@ -1,12 +1,10 @@
 ---
 title: "MiniMind 训练链路学习笔记"
 date: 2026-07-10
-weight: 1
+weight: 2
 description: "基于 MiniMind 源码阅读的 Pretrain、SFT、DPO、GRPO、PPO 算法笔记"
 tags: ["MiniMind", "LLM", "PyTorch", "DPO", "GRPO", "PPO"]
 ---
-
-# MiniMind 训练链路学习笔记
 
 > 说明：MiniMind 不是我的原创项目。这里记录的是我基于本地 MiniMind 源码做的学习、公式推导、代码阅读和复现实验笔记，用来展示我对 LLM 训练链路的理解方式。
 

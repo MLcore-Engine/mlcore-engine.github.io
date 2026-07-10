@@ -1,32 +1,26 @@
 ---
 title: "Go & Systems"
 date: 2026-07-10
-weight: 4
+weight: 3
 description: "Go 语言、并发、内存、网络与 Kubernetes 控制器开发底座"
 ---
 
-# Go & Systems
-
-Go 是我做云原生和平台工程的主要语言。这个栏目不再只是记录语法点，而是围绕系统编程能力组织：并发、内存、网络、接口抽象、错误处理和 Kubernetes client-go 实践。
-
-## 为什么 Go 重要
-
-- Kubernetes、Docker 生态大量核心组件由 Go 编写。
-- goroutine/channel/context 很适合写控制循环、后台 worker 和并发 IO。
-- interface + struct 的组合适合表达平台工程里的抽象边界。
-- 标准库网络、HTTP、pprof、testing 能覆盖大量基础工程需求。
+Go 是云原生和平台工程的主要实现语言。这个栏目不按零散语法点组织，而是围绕系统编程能力：接口抽象、错误处理、并发生命周期、网络服务、测试与 Kubernetes client-go 实践。
 
 ## 推荐阅读顺序
 
 1. [Go 语言基础知识](/golang/foundation/)
-2. [byte / character / rune](/golang/byte-character/)
-3. [排序与常用数据结构](/golang/sort/)
-4. [matrix-golang](/golang/matrix-golang/)
-5. 结合项目阅读：[go-listwatch](/projects/go-listwatch/)
+2. [matrix-golang：矩阵变形与二维数组操作](/golang/matrix-golang/)
+3. [go-listwatch：从 LIST/WATCH 到 Informer](/projects/go-listwatch/)
 
-## 后续整理方向
+## 草稿整理方向
 
-- `context.Context` 在控制器和服务生命周期中的用法。
-- goroutine 泄漏与优雅退出。
-- workqueue、rate limit queue 与 worker 池。
-- Go 内存布局、逃逸分析与性能排查。
+- 字符编码、`byte` / `rune` / UTF-8 会并入字符串与网络协议笔记。
+- `sort` 包会并入算法与标准库实践，不再单独占一个入口。
+- 后续需要补 `context.Context`、goroutine 泄漏、worker pool、pprof、testing/benchmark。
+
+## 学习检查点
+
+1. 能解释 slice、map、interface 的常见坑。
+2. 能写出带 context 取消、错误回收和优雅退出的并发 worker。
+3. 能读懂 client-go Informer、workqueue 和 controller-runtime reconcile 的基本数据流。

@@ -6,8 +6,6 @@ description: "强化学习基础、价值函数、TD、Q-learning、Policy Gradi
 tags: ["Reinforcement Learning", "RLHF", "PPO", "GRPO", "PyTorch"]
 ---
 
-# 强化学习教程：从 Bellman 到 PPO / GRPO
-
 这份教程的目标不是罗列概念，而是把强化学习拆成一条可以编码验证的路线：
 
 ```text

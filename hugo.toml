@@ -48,6 +48,9 @@ enableGitInfo = true  # 使用Git信息作为lastmod
         "exercise",
         "others",
         "learn_english",
+        "learn_cs",
+        "math_foundation",
+        "transformer",
     ]
 
 # Sitemap配置

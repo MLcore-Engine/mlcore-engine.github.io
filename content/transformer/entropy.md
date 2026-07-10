@@ -1,7 +1,7 @@
 +++
 date = '2025-04-07T10:57:56+08:00'
 draft = false
-title = 'Entropy'
+title = 'Entropy：信息熵直觉'
 +++
 
 

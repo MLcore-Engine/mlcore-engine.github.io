@@ -1,17 +1,11 @@
 ---
 title: "Projects"
 date: 2026-07-10
-weight: 1
-description: "项目作品集：AI 应用工程、Kubernetes 控制器与 AI Infra 实验"
+weight: 30
+description: "可运行工程实践与复盘：AI 应用、Kubernetes 控制器和平台工程实验"
 ---
 
-# Projects
-
-这里不按“做过什么功能”堆项目，而按工程能力组织：
-
-- 能不能把一个真实产品从播放器、数据存储、AI 接口、桌面打包做到闭环？
-- 能不能把 Kubernetes 控制器从 apiserver 的 LIST/WATCH 一直拆到 workqueue 和 reconcile？
-- 能不能把 LLM 训练链路中的公式、mask、rollout、advantage 与源码实现对应起来？
+这个栏目只放可运行、可复盘的工程实践，不把未完成实验包装成成果。主线仍然放在教程和技术笔记里：AI Systems、Kubernetes、Go & Systems、Linux & CS Foundation。
 
 <div class="project-grid">
   <a class="project-card project-card-featured" href="/projects/learn-english-player/">
@@ -28,9 +22,9 @@ description: "项目作品集：AI 应用工程、Kubernetes 控制器与 AI Inf
   </a>
 </div>
 
-## 项目选择标准
+## 收录标准
 
 1. 有明确系统边界：不是单个脚本，而是多个模块协作。
 2. 能体现底层机制：进程模型、缓存、事件流、训练目标、调度循环。
 3. 能运行和验证：读者可以按 README 或实验步骤复现关键现象。
-4. 能沉淀为文章：项目不是展示结束，而是进一步拆解成可复用知识。
+4. 能沉淀为教程：实践不是展示结束，而是进一步拆解成可复用知识。

@@ -1,10 +1,10 @@
 +++
 date = '2025-04-03T15:16:15+08:00'
 draft = false
-title = 'Installation'
+title = 'Kubernetes 安装实验记录'
 +++
 
-
+> 说明：这是一份历史实验记录，保留当时 CentOS / Ubuntu 环境下的命令和排障线索；真正搭建新集群时还需要按当前 Kubernetes、containerd、CNI 和操作系统版本重新校验。
 
 ## update core
 
