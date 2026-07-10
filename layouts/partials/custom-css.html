@@ -100,4 +100,99 @@ a:hover {
 table {
   font-size: 20px !important;
 }
-</style> 
+
+/* 首页导航卡片 */
+.site-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 18px 0 8px;
+}
+
+.site-nav-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 104px;
+  padding: 16px;
+  border: 1px solid rgba(26, 54, 93, 0.16);
+  border-radius: 8px;
+  background: #fffdf3;
+  color: #1f2937 !important;
+  text-decoration: none !important;
+  box-shadow: 0 6px 16px rgba(31, 41, 55, 0.06);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.site-nav-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(26, 54, 93, 0.34);
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(31, 41, 55, 0.1);
+  text-decoration: none !important;
+}
+
+.site-nav-mark {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.site-nav-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.site-nav-copy strong {
+  color: #111827;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.site-nav-copy span {
+  color: #4b5563;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.site-nav-card-cs .site-nav-mark {
+  background: #2563eb;
+}
+
+.site-nav-card-en .site-nav-mark {
+  background: #059669;
+}
+
+.site-nav-card-k8s .site-nav-mark {
+  background: #7c3aed;
+}
+
+.site-nav-card-ml .site-nav-mark {
+  background: #dc2626;
+}
+
+.site-nav-card-life .site-nav-mark {
+  background: #d97706;
+}
+
+@media screen and (max-width: 620px) {
+  .site-nav-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-nav-card {
+    min-height: 92px;
+    padding: 14px;
+  }
+}
+</style>

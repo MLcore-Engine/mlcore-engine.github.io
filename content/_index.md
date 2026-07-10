@@ -22,16 +22,6 @@ description: "个人简介 - AI平台开发工程师"
 #### 工作经历
 
 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px;">
-  <div style="flex:1; min-width:270px; border-left:4px solid #3498db; padding-left:15px; margin-bottom:15px;">
-    <h3>TGQS（2023.01 - 至今）</h3>
-    <p><strong>云平台开发工程师</strong></p>
-    <ul>
-      <li>基于RAG技术和模型微调的智能问答系统搭建</li>
-      <li>推理服务功能开发，实现模型快速部署和服务化</li>
-      <li>Kubernetes集群升级与维护</li>
-    </ul>
-  </div>
-  
   <div style="flex:1; min-width:270px; border-left:4px solid #2ecc71; padding-left:15px; margin-bottom:15px;">
     <h3>京东集团（2020.11 - 2022.12）</h3>
     <p><strong>AI平台开发工程师</strong></p>
@@ -88,8 +78,44 @@ description: "个人简介 - AI平台开发工程师"
 
 #### 网站导航
 
-- [**Self-Learning CS Path**](/learn_cs/) - 自学CS路线推荐
-- [**Learn English**](/learn_english/) - 一直坚持但没有做好
-- [**Kubenetes**](/kubernetes/) - 职业起点
-- [**transformer**](/transformer/) - 跟随时代变化
-- [**exercise**](/exercise/) - 保持身体健康 
+<div class="site-nav-grid">
+  <a class="site-nav-card site-nav-card-cs" href="/learn_cs/">
+    <span class="site-nav-mark">CS</span>
+    <span class="site-nav-copy">
+      <strong>Self-Learning CS Path</strong>
+      <span>计算机基础、工程能力和学习路线</span>
+    </span>
+  </a>
+
+  <a class="site-nav-card site-nav-card-en" href="/learn_english/">
+    <span class="site-nav-mark">EN</span>
+    <span class="site-nav-copy">
+      <strong>Learn English</strong>
+      <span>英语输入、表达练习和长期积累</span>
+    </span>
+  </a>
+
+  <a class="site-nav-card site-nav-card-k8s" href="/kubernetes/">
+    <span class="site-nav-mark">K8s</span>
+    <span class="site-nav-copy">
+      <strong>Kubernetes</strong>
+      <span>云原生平台、集群部署和控制面机制</span>
+    </span>
+  </a>
+
+  <a class="site-nav-card site-nav-card-ml" href="/transformer/">
+    <span class="site-nav-mark">ML</span>
+    <span class="site-nav-copy">
+      <strong>Transformer</strong>
+      <span>模型基础、推理参数和算法笔记</span>
+    </span>
+  </a>
+
+  <a class="site-nav-card site-nav-card-life" href="/exercise/">
+    <span class="site-nav-mark">Fit</span>
+    <span class="site-nav-copy">
+      <strong>Exercise</strong>
+      <span>训练记录、作息管理和身体状态</span>
+    </span>
+  </a>
+</div>
