@@ -59,6 +59,11 @@ enableGitInfo = true  # 使用Git信息作为lastmod
 # Markup configure section
 [markup]
     defaultMarkdownHandler = "goldmark"
+    [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+            block = [['\[', '\]'], ['$$', '$$']]
+            inline = [['\(', '\)']]
     [markup.goldmark.renderer]
         unsafe = true
     [markup.tableOfContents]

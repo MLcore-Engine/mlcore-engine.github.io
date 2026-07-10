@@ -19,13 +19,15 @@ description: "LLM 训练、Transformer、RLHF、推理优化与 CUDA Kernel 学�
 
 <div class="learning-path">
   <div><strong>1. 数学与 Transformer</strong><span>信息熵、KL、RoPE、Attention、采样参数。</span></div>
-  <div><strong>2. MiniMind 训练链路</strong><span>Pretrain -> SFT -> DPO -> GRPO -> PPO，把公式和代码连起来。</span></div>
-  <div><strong>3. 推理系统</strong><span>量化、KV Cache、attention backend、vLLM / SGLang 相关实现。</span></div>
-  <div><strong>4. CUDA Kernel</strong><span>softmax、layernorm、GEMM、RoPE、FlashAttention 等算子学习。</span></div>
+  <div><strong>2. 强化学习教程</strong><span>MDP、Bellman、TD、Q-learning、Policy Gradient、PPO/GAE、GRPO。</span></div>
+  <div><strong>3. MiniMind 训练链路</strong><span>Pretrain -> SFT -> DPO -> GRPO -> PPO，把公式和代码连起来。</span></div>
+  <div><strong>4. 推理系统</strong><span>量化、KV Cache、attention backend、vLLM / SGLang 相关实现。</span></div>
+  <div><strong>5. CUDA Kernel</strong><span>softmax、layernorm、GEMM、RoPE、FlashAttention 等算子学习。</span></div>
 </div>
 
 ## 当前内容
 
+- [强化学习教程：从 Bellman 到 PPO / GRPO](/ai-systems/rl-tutorial/)
 - [MiniMind 训练链路学习笔记](/ai-systems/minimind-training-notes/)
 - [Transformer 笔记](/transformer/)
 - [ML 中的数学](/math_foundation/)

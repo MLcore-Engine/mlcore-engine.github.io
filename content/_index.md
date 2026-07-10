@@ -51,7 +51,14 @@ description: "AI 平台工程、Kubernetes 控制器、LLM 训练与推理系统
 ## 代表项目
 
 <div class="project-grid">
-  <a class="project-card project-card-featured" href="/projects/learn-english-player/">
+  <a class="project-card project-card-featured" href="/ai-systems/rl-tutorial/">
+    <span class="project-kicker">RL Tutorial · PPO / GRPO</span>
+    <h3>强化学习教程</h3>
+    <p>从 MDP、Bellman、TD、Q-learning 一路推到 Policy Gradient、Actor-Critic、PPO/GAE，再连接到 LLM RLHF/GRPO 的 logprob、mask、reward 和 advantage。</p>
+    <div class="tech-row"><span>RL</span><span>Bellman</span><span>PPO</span><span>GAE</span><span>GRPO</span><span>PyTorch</span></div>
+  </a>
+
+  <a class="project-card" href="/projects/learn-english-player/">
     <span class="project-kicker">Product Engineering · LLM App</span>
     <h3>LEP: Learn English Player</h3>
     <p>一个“看视频学英语”的 Electron 桌面应用：本地视频播放、字幕交互、OCR 硬字幕识别、StepFun LLM 解释、TTS、SQLite 生词库与 SM-2 间隔复习。</p>
