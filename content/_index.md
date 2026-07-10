@@ -77,6 +77,14 @@ description: "AI 平台工程、Kubernetes 控制器、LLM 训练与推理系统
 
 <div class="timeline-grid">
   <div class="timeline-card">
+    <h3>StepFun 阶跃星辰 <span>2025.11 - 至今</span></h3>
+    <p><strong>Infra 平台产品开发</strong></p>
+    <ul>
+      <li>负责 Infra 平台产品开发，围绕 AI 基础设施、平台能力和工程化交付持续建设。</li>
+      <li>关注模型服务、资源管理、平台体验和内部研发效率的结合。</li>
+    </ul>
+  </div>
+  <div class="timeline-card">
     <h3>京东集团 <span>2020.11 - 2022.12</span></h3>
     <p><strong>AI 平台开发工程师</strong></p>
     <ul>
