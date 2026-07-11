@@ -1,57 +1,25 @@
 {{$currentNode := .}}
-<nav class="slide-menu">
-<ul>
-<li class="{{ if .IsHome }}active{{ end }}"><a href="{{ .Site.BaseURL }}">about me</a></li>
-{{- if eq .Site.Params.ordersectionsby "title" -}}
-  {{- range .Site.Home.Sections.ByTitle -}}
-{{template "slide-menu" dict "sect" . "currentnode" $currentNode}}
-  {{- end -}}
-{{- else -}}
-  {{- range .Site.Home.Sections.ByWeight -}}
-{{template "slide-menu" dict "sect" . "currentnode" $currentNode}}
-  {{- end -}}
-{{- end}}
-</ul>
+{{$curriculum := .Site.GetPage "/curriculum"}}
+<nav class="slide-menu course-menu" aria-label="课程导航">
+  <div class="menu-brand">
+    <a href="{{ .Site.Home.RelPermalink }}">MLCore 学习手册</a>
+    <span>Computer Systems → AI Systems</span>
+  </div>
+  <ul>
+    <li class="{{ if .IsHome }}active{{ end }}"><a href="{{ .Site.Home.RelPermalink }}">首页</a></li>
+    <li class="{{ if $curriculum.IsAncestor $currentNode }}parent{{ end }}{{ if eq $curriculum $currentNode }} active{{ end }} has-sub-menu">
+      <a href="{{ $curriculum.RelPermalink }}">系统课程 <span class="menu-count">7 阶段</span></a>
+      <ul class="sub-menu course-stages">
+        {{ range sort $curriculum.Sections "Weight" }}
+        <li class="{{ if or (eq . $currentNode) (.IsAncestor $currentNode) }}active{{ end }}">
+          <a href="{{ .RelPermalink }}"><span>{{ printf "%02d" .Params.stage }}</span>{{ .Params.shortTitle }}</a>
+        </li>
+        {{ end }}
+      </ul>
+    </li>
+    <li class="menu-divider"><span>实践与索引</span></li>
+    <li class="{{ if eq .Section "projects" }}active{{ end }}"><a href="/projects/">项目实验</a></li>
+    <li class="{{ if eq .RelPermalink "/roadmap/" }}active{{ end }}"><a href="/roadmap/">完整路线图</a></li>
+    <li class="{{ if eq .RelPermalink "/about/" }}active{{ end }}"><a href="/about/">关于与写作原则</a></li>
+  </ul>
 </nav>
-
-{{define "slide-menu"}}
-{{- $currentNode := .currentnode -}}
-{{ with .sect }}
-{{ if .IsSection }}
-{{ if in .Site.Params.menu_exclusion .Section }}
-{{- else -}}
-  {{- safeHTML .Params.head -}}
-  {{- $numberOfPages := (add (len .Pages) (len .Sections)) -}}
-<li class="{{ if .IsAncestor $currentNode }}parent{{ end }}{{ if and .File $currentNode.File }}{{ if eq .File.UniqueID $currentNode.File.UniqueID }} active{{ end }}{{ end }}{{ if ne $numberOfPages 0 }} has-sub-menu{{ end }}"><a href="{{ .Permalink }}">{{ safeHTML .Params.Pre }}{{ .Title }}{{ safeHTML .Params.Post }}{{ if ne $numberOfPages 0 }}{{ if .IsAncestor $currentNode }}<span class="mark opened">-</span>{{ else }}<span class="mark closed">+</span>{{ end }}{{ end }}</a>
-  {{ if ne $numberOfPages 0 }}
-<ul class="sub-menu">
-    {{- $pages := .Pages -}}
-    {{- if .Sections -}}
-      {{- $pages = (.Pages | union .Sections) -}}
-    {{- end -}}
-    {{- if eq .Site.Params.ordersectionsby "title" -}}
-      {{- range $pages.ByTitle -}}
-        {{- if and .Params.hidden (not $.showhidden) -}}
-        {{- else -}}
-{{template "slide-menu" dict "sect" . "currentnode" $currentNode}}
-        {{- end -}}
-      {{- end -}}
-    {{- else -}}
-      {{- range $pages.ByWeight -}}
-        {{- if and .Params.hidden (not $.showhidden) -}}
-        {{- else -}}
-{{template "slide-menu" dict "sect" . "currentnode" $currentNode}}
-        {{- end -}}
-      {{- end -}}
-    {{- end}}
-</ul>
-  {{end}}
-</li>
-{{- end -}}
-{{- else -}}
-  {{- if not .Params.Hidden -}}
-<li class="{{ if and .File $currentNode.File }}{{ if eq .File.UniqueID $currentNode.File.UniqueID }}active{{ end }}{{ end }}"><a href="{{ .Permalink }}">{{ safeHTML .Params.Pre }}{{ .Title }}{{ safeHTML .Params.Post }}</a></li>
-  {{- end -}}
-{{ end -}}
-{{ end -}}
-{{ end }} 

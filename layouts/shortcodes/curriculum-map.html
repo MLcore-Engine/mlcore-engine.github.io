@@ -1,0 +1,13 @@
+<div class="curriculum-map" aria-label="系统课程七阶段">
+  {{ $curriculum := .Site.GetPage "/curriculum" }}
+  {{ range sort $curriculum.Sections "Weight" }}
+  <a class="curriculum-stage" href="{{ .RelPermalink }}">
+    <span class="stage-number">{{ printf "%02d" .Params.stage }}</span>
+    <span class="stage-copy">
+      <strong>{{ .Params.shortTitle }}</strong>
+      <span>{{ .Description }}</span>
+    </span>
+    <span class="stage-status">{{ .Params.status }}</span>
+  </a>
+  {{ end }}
+</div>
