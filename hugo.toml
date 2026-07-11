@@ -50,7 +50,15 @@ enableGitInfo = false
         "others",
         "learn_english",
         "learn_cs",
-        "exercise",
+        "foundations",
+        "linux_foundation",
+        "golang",
+        "algorithm",
+        "math_foundation",
+        "transformer",
+        "ai-systems",
+        "kubernetes",
+        "curriculum",
     ]
 
 # Sitemap配置

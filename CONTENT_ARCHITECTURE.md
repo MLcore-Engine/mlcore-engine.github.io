@@ -14,7 +14,16 @@
 6. 强化学习与 LLM 后训练
 7. AI 系统工程实践
 
-一级导航只展示课程主线、项目实验、路线图和关于页。`content/linux_foundation`、`content/golang`、`content/transformer` 等旧目录是兼容 URL 的文章库，不再直接决定导航结构。
+一级导航只展示课程主线、主线专题、项目实验、路线图和关于页。`content/linux_foundation`、`content/golang`、`content/transformer` 等旧目录是兼容 URL 的文章库，通过阶段入口串线，不再直接决定导航结构。
+
+## 本轮信息架构（2026-07）
+
+| 主线路径 | 站内入口 |
+|---|---|
+| K8s · list-watch | `/kubernetes/`（含 go-listwatch，旧 `/projects/go-listwatch/` 有 alias） |
+| MiniMind · 并行 | `/ai-systems/minimind/` + 阶段 05 |
+| RL · 算法 · OPSD | `/ai-systems/rl/` → `/ai-systems/rl/algorithms/` → `/ai-systems/opsd/` |
+| 系统基础占位 | `/foundations/`（组成原理 / 汇编 / OS / 网络） |
 
 ## 内容类型
 
@@ -69,5 +78,5 @@ verified_at: 2026-07-11
 
 - 新课程入口统一位于 `/curriculum/<stage>/`。
 - 旧文章 URL 暂时保留，避免外部链接失效。
-- 后续迁移正文时通过 Hugo `aliases` 保留旧 URL。
+- 迁移正文时通过 Hugo `aliases` 保留旧 URL。
 - 不允许同一篇内容在两个目录各复制一份；使用单一正文和多个课程入口链接。

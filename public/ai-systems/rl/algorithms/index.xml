@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LLM 后训练算法：DPO / PPO / GRPO on 高新的系统学习手册</title><link>https://mlcore-engine.github.io/ai-systems/rl/algorithms/</link><description>Recent content in LLM 后训练算法：DPO / PPO / GRPO on 高新的系统学习手册</description><generator>Hugo</generator><language>zh-cn</language><atom:link href="https://mlcore-engine.github.io/ai-systems/rl/algorithms/index.xml" rel="self" type="application/rss+xml"/><item><title>PPO 算法实现详解</title><link>https://mlcore-engine.github.io/ai-systems/rl/algorithms/ppo-algorithm-deep-dive/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://mlcore-engine.github.io/ai-systems/rl/algorithms/ppo-algorithm-deep-dive/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;本文档基于 MiniMind 项目 &lt;code&gt;trainer/train_ppo.py&lt;/code&gt; 的实现，系统讲解 PPO（Proximal Policy Optimization）算法在 RLHF 场景下的工程细节，并附三个数学专题深入推导。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr&gt;
+&lt;h2 id="一ppo-算法整体框架"&gt;一、PPO 算法整体框架&lt;/h2&gt;
+&lt;p&gt;PPO（Proximal Policy Optimization）是 RLHF 中最经典的算法。它的核心思想是：&lt;strong&gt;用旧策略采样数据，然后在新策略和旧策略不要差太远的约束下，最大化优势函数的期望&lt;/strong&gt;。&lt;/p&gt;</description></item><item><title>DPO：不用 Reward Model 的偏好优化</title><link>https://mlcore-engine.github.io/ai-systems/rl/algorithms/dpo/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://mlcore-engine.github.io/ai-systems/rl/algorithms/dpo/</guid><description>&lt;h2 id="1-dpo-解决什么问题"&gt;1. DPO 解决什么问题&lt;/h2&gt;
+&lt;p&gt;SFT 只告诉模型“这个回答是示范答案”，但很多 alignment 数据不是单个答案，而是偏好对：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;同一个 prompt：
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; chosen = 人类/AI 更喜欢的回答
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; rejected = 人类/AI 不喜欢的回答
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;DPO 的目标是：提高 chosen 相对 rejected 的概率，同时不要让 policy 偏离 reference model 太远。&lt;/p&gt;</description></item><item><title>GRPO 算法深度解析</title><link>https://mlcore-engine.github.io/ai-systems/rl/algorithms/grpo-deep-dive/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://mlcore-engine.github.io/ai-systems/rl/algorithms/grpo-deep-dive/</guid><description>&lt;p&gt;本文围绕 MiniMind 的 GRPO 训练脚本 &lt;a href="../trainer/train_grpo.py"&gt;&lt;code&gt;trainer/train_grpo.py&lt;/code&gt;&lt;/a&gt;，系统讲解 &lt;strong&gt;GRPO（Group Relative Policy Optimization，组内相对策略优化）&lt;/strong&gt; 算法的核心思想、数学公式，并把代码中的每一行实现与数学符号严格对应起来。&lt;/p&gt;</description></item><item><title>PPO：GAE、Advantage 与 Loss</title><link>https://mlcore-engine.github.io/ai-systems/rl/algorithms/ppo-gae-advantage-loss/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://mlcore-engine.github.io/ai-systems/rl/algorithms/ppo-gae-advantage-loss/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;本文结合 &lt;code&gt;trainer/train_ppo.py&lt;/code&gt; 的实际代码，从最根本的问题出发，讲清楚：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;advantage 到底想表达什么；&lt;/li&gt;
+&lt;li&gt;GAE 为什么这么设计、怎么算；&lt;/li&gt;
+&lt;li&gt;PPO 各项 loss（policy loss / value loss / KL）如何计算；&lt;/li&gt;
+&lt;li&gt;用具体数字例子把整个流程跑一遍。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/blockquote&gt;
+&lt;hr&gt;
+&lt;h2 id="一advantage-到底想表达什么"&gt;一、Advantage 到底想表达什么&lt;/h2&gt;
+&lt;p&gt;一句话：&lt;strong&gt;advantage &lt;code&gt;A_t&lt;/code&gt; = &amp;ldquo;在状态 &lt;code&gt;s_t&lt;/code&gt; 选了这个 token，比平均水平好多少&amp;rdquo;。&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>PPO Policy Loss 详解</title><link>https://mlcore-engine.github.io/ai-systems/rl/algorithms/ppo-policy-loss/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://mlcore-engine.github.io/ai-systems/rl/algorithms/ppo-policy-loss/</guid><description>&lt;p&gt;本文以这段 PPO policy loss 为核心，串联起四个关键概念：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;PPO clipped surrogate loss&lt;/li&gt;
+&lt;li&gt;advantage&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;approx_kl&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;kl_ref_penalty&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;后面还会补一段 GAE 计算，把 &lt;code&gt;advantages&lt;/code&gt; 怎么从 reward 和 value 推导出来讲清楚。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;policy_loss &lt;span style="color:#f92672"&gt;=&lt;/span&gt; (
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; (
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; torch&lt;span style="color:#f92672"&gt;.&lt;/span&gt;max(
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f92672"&gt;-&lt;/span&gt;advantages[inds] &lt;span style="color:#f92672"&gt;*&lt;/span&gt; ratio,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f92672"&gt;-&lt;/span&gt;advantages[inds] &lt;span style="color:#f92672"&gt;*&lt;/span&gt; torch&lt;span style="color:#f92672"&gt;.&lt;/span&gt;clamp(
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ratio,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ae81ff"&gt;1.0&lt;/span&gt; &lt;span style="color:#f92672"&gt;-&lt;/span&gt; args&lt;span style="color:#f92672"&gt;.&lt;/span&gt;clip_epsilon,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ae81ff"&gt;1.0&lt;/span&gt; &lt;span style="color:#f92672"&gt;+&lt;/span&gt; args&lt;span style="color:#f92672"&gt;.&lt;/span&gt;clip_epsilon
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; )
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; )
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f92672"&gt;*&lt;/span&gt; resp_policy_mask[inds]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; )&lt;span style="color:#f92672"&gt;.&lt;/span&gt;sum() &lt;span style="color:#f92672"&gt;/&lt;/span&gt; resp_policy_mask[inds]&lt;span style="color:#f92672"&gt;.&lt;/span&gt;sum()&lt;span style="color:#f92672"&gt;.&lt;/span&gt;clamp(min&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f92672"&gt;+&lt;/span&gt; args&lt;span style="color:#f92672"&gt;.&lt;/span&gt;kl_coef &lt;span style="color:#f92672"&gt;*&lt;/span&gt; kl_ref_penalty
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="一最外层结构"&gt;一、最外层结构&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;policy_loss &lt;span style="color:#f92672"&gt;=&lt;/span&gt; (
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; policy_gradient_loss
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f92672"&gt;+&lt;/span&gt; args&lt;span style="color:#f92672"&gt;.&lt;/span&gt;kl_coef &lt;span style="color:#f92672"&gt;*&lt;/span&gt; kl_ref_penalty
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;整体 loss 由两部分组成：&lt;/p&gt;</description></item><item><title>训练全流程：数学与代码</title><link>https://mlcore-engine.github.io/ai-systems/rl/algorithms/training-pipeline-math/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://mlcore-engine.github.io/ai-systems/rl/algorithms/training-pipeline-math/</guid><description>&lt;p&gt;本文是面向你当前学习路径的“一份打通文档”，把 &lt;code&gt;pretrain -&amp;gt; sft -&amp;gt; dpo -&amp;gt; grpo -&amp;gt; ppo&lt;/code&gt; 串成一条连续主线。&lt;br&gt;
+目标是同时回答四个问题：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;每个阶段在优化什么（目标函数）&lt;/li&gt;
+&lt;li&gt;公式怎么从直觉推到可实现形式（关键推导）&lt;/li&gt;
+&lt;li&gt;代码里到底在哪实现（入口、loss、训练循环）&lt;/li&gt;
+&lt;li&gt;数据集长什么样（字段、mask、输入输出）&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h2 id="1-全局脉络与结构"&gt;1. 全局脉络与结构&lt;/h2&gt;
+&lt;h3 id="11-权重继承主线"&gt;1.1 权重继承主线&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;none -&amp;gt; pretrain -&amp;gt; full_sft -&amp;gt; (dpo | grpo | ppo_actor)&lt;/code&gt;&lt;/p&gt;</description></item></channel></rss>

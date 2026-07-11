@@ -1,103 +1,62 @@
 ---
-title: "go-listwatch: 用可运行实验理解 Informer"
-date: 2026-07-10
-weight: 2
-description: "Kubernetes client-go LIST/WATCH、Reflector、DeltaFIFO、Indexer、Informer、workqueue 与 Operator 实验"
-tags: ["Go", "Kubernetes", "client-go", "Informer", "Operator"]
+title: "LIST/WATCH、Informer 与 workqueue"
+description: "从 resourceVersion 到控制循环：理解 client-go 缓存与控制器的机制边界"
+weight: 20
+stage: 3
+type: "course"
+status: "writing"
 ---
 
-# go-listwatch: 用可运行实验理解 Informer
+先建立机制心智模型，再去跑 [go-listwatch 源码实验](./go-listwatch/)。本页讲「为什么」，实验页讲「代码怎么写、日志怎么看」。
 
-`go-listwatch` 是一个 Kubernetes 控制器机制学习项目。它把 client-go 的内部数据流拆成多个可运行模式，帮助理解“对象变化如何从 apiserver 一路传到本地缓存和控制循环”。
+## 核心问题
 
-## 为什么这个项目有价值
+Kubernetes 控制器不轮询全量对象，而是：
 
-很多人会写 controller-runtime 的 `Reconcile`，但不一定知道：
-
-- 初始 LIST 的 `resourceVersion` 是什么语义？
-- WATCH 事件和本地缓存如何衔接？
-- Reflector 为什么要把变化写入 DeltaFIFO？
-- SharedInformer 的 handler 为什么应该只入队 key？
-- worker 为什么应该从 Indexer 回读最新状态？
-- controller-runtime 到底封装了 client-go 的哪些层？
-
-这个项目用代码和日志把这些问题拆开。
-
-## 模式分层
+1. **LIST** 拿到一致性快照和 `resourceVersion`（listRV）
+2. **WATCH** 从该 RV 之后追增量事件
+3. 本地 **Indexer** 维护缓存
+4. 事件只把 **key** 丢进 **workqueue**
+5. **worker** 按 key 回读最新对象再 reconcile
 
 ```text
-raw
-  apiserver -> LIST snapshot + WATCH stream -> your loop
-
-fifo
-  apiserver -> Reflector -> DeltaFIFO -> Process(deltas) -> Indexer
-
-informer
-  apiserver -> Reflector/DeltaFIFO(internal) -> SharedIndexInformer(Indexer)
-  SharedIndexInformer event -> Handler enqueue key -> workqueue -> Worker sync(key)
-
-operator-clientgo
-  dynamic client -> DynamicSharedInformerFactory -> workqueue -> reconcile unstructured CR
-
-operator-runtime
-  manager -> cache/client/scheme/controller -> Reconcile(ctx, req)
+etcd → apiserver → LIST/WATCH → Reflector → DeltaFIFO → Indexer
+                                              ↓
+                                  event handler → workqueue
+                                                     ↓
+                                           worker → reconcile
+                                                     ↓
+                                             写回 apiserver
 ```
 
-## 关键实验
+## resourceVersion 要记住的三件事
 
-### 1. raw LIST/WATCH
+1. **listRV**：这次 LIST 快照的版本；WATCH 必须从它（或之后）开始，否则会漏事件或重复。
+2. **object RV**：每个对象自己的版本；事件里的 RV 通常单调前进。
+3. **断线恢复**：WATCH 断开后，用已知 RV 续订；RV 过旧则重新 LIST。
 
-关注点：
+在 [go-listwatch `raw` 模式](./go-listwatch/#1-raw手写-list--watch) 里，你会直接看到 `LIST listRV=...` 和每条 `eventRV`。
 
-- 初始 LIST 返回一致性快照和 `listRV`。
-- WATCH 从 `listRV` 之后继续接增量事件。
-- 每条事件的 object `resourceVersion` 单调推进。
+## Reflector / DeltaFIFO / Indexer
 
-运行：
+| 组件 | 职责 |
+|---|---|
+| Reflector | 调 ListWatch，把结果灌进队列 |
+| DeltaFIFO | 按 key 聚合 Added/Updated/Deleted/...，保序弹出 |
+| Indexer | 本地缓存 + 索引（如 namespace、phase） |
 
-```bash
-go run . -mode raw -namespace rvtest
-```
+`fifo` 模式把这三层摊开：每次 `FIFO POP` 打印 delta 类型，再 `applyDeltasToIndexer`。见 [源码讲解](./go-listwatch/#2-fifo把-informer-内部摊开)。
 
-### 2. Reflector / DeltaFIFO / Indexer
+## 为什么 handler 只入队 key？
 
-关注点：
+1. handler 在 informer 回调路径上，必须**快**
+2. 回调里的对象可能很快过时；worker 从 Indexer **回读最新状态**
+3. 失败可 `AddRateLimited` 重试，业务与事件解耦
 
-- Reflector 负责 LIST/WATCH，并把对象变化写进 DeltaFIFO。
-- DeltaFIFO 按 key 聚合 delta，并保持消费顺序。
-- Controller 的 `Process` 把 delta 应用到 Indexer。
+这就是生产控制器的标准形状，`informer` 模式完整演示。见 [Handler / Worker 代码](./go-listwatch/#3-informerhandler-只入队worker-回读缓存)。
 
-运行：
+## 下一步
 
-```bash
-go run . -mode fifo -namespace rvtest -resync 30s
-```
-
-### 3. SharedInformer + workqueue
-
-关注点：
-
-- handler 只负责把 key 放入队列。
-- worker 消费 key 后从 Indexer 回读最新对象。
-- 控制器天然是最终一致，不应该假设 handler 里拿到的对象永远是最新业务状态。
-
-运行：
-
-```bash
-go run . -mode informer -namespace rvtest -workers 1 -resync 30s
-```
-
-### 4. Operator 对照实验
-
-项目同时保留两个 Operator 实现：
-
-- `operator-clientgo`：手动 dynamic client、informer factory、workqueue、worker。
-- `operator-runtime`：使用 manager、cache、client、scheme 和 Reconciler。
-
-对照意义：看清 controller-runtime 的便利来自哪些封装，而不是把底层机制当黑盒。
-
-## 相关技术栈
-
-<div class="tech-row tech-row-block">
-  <span>Go</span><span>Kubernetes</span><span>client-go</span><span>LIST/WATCH</span><span>Reflector</span><span>DeltaFIFO</span><span>Indexer</span><span>SharedInformer</span><span>workqueue</span><span>controller-runtime</span>
-</div>
+1. 读完本页后打开 [go-listwatch 实验页](./go-listwatch/)（含关键 Go 代码）
+2. clone 仓库按 raw → fifo → informer 顺序跑
+3. 对照 [阶段 03](/curriculum/03-distributed-systems/) 验收问题自测

@@ -1,2 +1,29 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kubernetes on 高新 | AI Infra / LLM Systems Engineer</title><link>https://mlcore-engine.github.io/kubernetes/</link><description>Recent content in Kubernetes on 高新 | AI Infra / LLM Systems Engineer</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 10 Jul 2026 17:56:55 +0800</lastBuildDate><atom:link href="https://mlcore-engine.github.io/kubernetes/index.xml" rel="self" type="application/rss+xml"/><item><title>Kubernetes 安装实验记录</title><link>https://mlcore-engine.github.io/kubernetes/installation/</link><pubDate>Thu, 03 Apr 2025 15:16:15 +0800</pubDate><guid>https://mlcore-engine.github.io/kubernetes/installation/</guid><description>&lt;blockquote&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kubernetes 与控制器系统 on 高新的系统学习手册</title><link>https://mlcore-engine.github.io/kubernetes/</link><description>Recent content in Kubernetes 与控制器系统 on 高新的系统学习手册</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 10 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://mlcore-engine.github.io/kubernetes/index.xml" rel="self" type="application/rss+xml"/><item><title>LIST/WATCH、Informer 与 workqueue</title><link>https://mlcore-engine.github.io/kubernetes/list-watch-informer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://mlcore-engine.github.io/kubernetes/list-watch-informer/</guid><description>&lt;p&gt;先建立机制心智模型，再去跑 &lt;a href="./go-listwatch/"&gt;go-listwatch 源码实验&lt;/a&gt;。本页讲「为什么」，实验页讲「代码怎么写、日志怎么看」。&lt;/p&gt;
+&lt;h2 id="核心问题"&gt;核心问题&lt;/h2&gt;
+&lt;p&gt;Kubernetes 控制器不轮询全量对象，而是：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;LIST&lt;/strong&gt; 拿到一致性快照和 &lt;code&gt;resourceVersion&lt;/code&gt;（listRV）&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WATCH&lt;/strong&gt; 从该 RV 之后追增量事件&lt;/li&gt;
+&lt;li&gt;本地 &lt;strong&gt;Indexer&lt;/strong&gt; 维护缓存&lt;/li&gt;
+&lt;li&gt;事件只把 &lt;strong&gt;key&lt;/strong&gt; 丢进 &lt;strong&gt;workqueue&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;worker&lt;/strong&gt; 按 key 回读最新对象再 reconcile&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;etcd → apiserver → LIST/WATCH → Reflector → DeltaFIFO → Indexer
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; event handler → workqueue
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; worker → reconcile
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; 写回 apiserver
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="resourceversion-要记住的三件事"&gt;resourceVersion 要记住的三件事&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;listRV&lt;/strong&gt;：这次 LIST 快照的版本；WATCH 必须从它（或之后）开始，否则会漏事件或重复。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;object RV&lt;/strong&gt;：每个对象自己的版本；事件里的 RV 通常单调前进。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;断线恢复&lt;/strong&gt;：WATCH 断开后，用已知 RV 续订；RV 过旧则重新 LIST。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;在 &lt;a href="./go-listwatch/#1-raw%E6%89%8B%E5%86%99-list--watch"&gt;go-listwatch &lt;code&gt;raw&lt;/code&gt; 模式&lt;/a&gt; 里，你会直接看到 &lt;code&gt;LIST listRV=...&lt;/code&gt; 和每条 &lt;code&gt;eventRV&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>go-listwatch: 用可运行实验理解 Informer</title><link>https://mlcore-engine.github.io/kubernetes/go-listwatch/</link><pubDate>Fri, 10 Jul 2026 00:00:00 +0000</pubDate><guid>https://mlcore-engine.github.io/kubernetes/go-listwatch/</guid><description>&lt;p&gt;&lt;code&gt;go-listwatch&lt;/code&gt; 把 client-go 的内部数据流拆成可运行模式，用日志和代码回答：对象变化如何从 apiserver 一路传到本地缓存和控制循环。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;代码仓库&lt;/strong&gt;：&lt;a href="https://github.com/MLcore-Engine/go-listwatch"&gt;github.com/MLcore-Engine/go-listwatch&lt;/a&gt;（若尚未公开，见本地 &lt;code&gt;myproject/go-listwatch&lt;/code&gt;）&lt;/p&gt;
+&lt;p&gt;返回：&lt;a href="https://mlcore-engine.github.io/kubernetes/"&gt;Kubernetes 专题&lt;/a&gt; · &lt;a href="https://mlcore-engine.github.io/curriculum/03-distributed-systems/"&gt;阶段 03&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="本章要解决的问题"&gt;本章要解决的问题&lt;/h2&gt;
+&lt;p&gt;很多人会写 controller-runtime 的 &lt;code&gt;Reconcile&lt;/code&gt;，但不一定清楚：&lt;/p&gt;</description></item><item><title>Kubernetes 安装实验记录</title><link>https://mlcore-engine.github.io/kubernetes/installation/</link><pubDate>Thu, 03 Apr 2025 15:16:15 +0800</pubDate><guid>https://mlcore-engine.github.io/kubernetes/installation/</guid><description>&lt;blockquote&gt;
 &lt;p&gt;说明：这是一份历史实验记录，保留当时 CentOS / Ubuntu 环境下的命令和排障线索；真正搭建新集群时还需要按当前 Kubernetes、containerd、CNI 和操作系统版本重新校验。&lt;/p&gt;</description></item></channel></rss>

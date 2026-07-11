@@ -1,12 +1,13 @@
 ---
 title: "强化学习：从 Bellman 到 Actor-Critic"
-description: "基于 RLPPT 讲义整理的十章强化学习课程"
+description: "基于 RLPPT 讲义整理的十章强化学习课程，并衔接到 LLM 后训练算法与 OPSD"
 weight: 30
+stage: 6
 ---
 
 # 强化学习：从 Bellman 到 Actor-Critic
 
-这套课程来自 `RLPPT` 的中文讲义整理，共十章。它先建立经典 RL 的数学骨架，再为 PPO、GRPO 和 RLHF 打基础。
+这套课程来自 `RLPPT` 的中文讲义整理，共十章。它先建立经典 RL 的数学骨架，再为 PPO、GRPO、RLHF 与 OPSD 打基础。
 
 ## 四阶段阅读顺序
 
@@ -23,4 +24,10 @@ weight: 30
 - [06 随机近似与 SGD](./06_随机近似与随机梯度下降/) · [07 时序差分方法](./07_时序差分方法/)
 - [08 值函数近似](./08_值函数近似/) · [09 策略梯度](./09_策略梯度方法/) · [10 Actor-Critic](./10_Actor-Critic方法/)
 
-完成后继续阅读 MiniMind 的 PPO/GRPO 材料，把 `value / policy / advantage` 映射到 LLM token 级训练。
+## 读完之后
+
+1. [桥接教程：到 PPO/GRPO](/ai-systems/rl-tutorial/)
+2. [LLM 后训练算法：DPO / PPO / GRPO](./algorithms/)
+3. [OPSD 研究专题](/ai-systems/opsd/)
+
+返回 [阶段 06 课程入口](/curriculum/06-reinforcement-learning/)。

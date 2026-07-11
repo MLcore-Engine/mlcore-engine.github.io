@@ -7,16 +7,23 @@
   </div>
   <ul>
     <li class="{{ if .IsHome }}active{{ end }}"><a href="{{ .Site.Home.RelPermalink }}">首页</a></li>
-    <li class="{{ if $curriculum.IsAncestor $currentNode }}parent{{ end }}{{ if eq $curriculum $currentNode }} active{{ end }} has-sub-menu">
-      <a href="{{ $curriculum.RelPermalink }}">系统课程 <span class="menu-count">7 阶段</span></a>
+    <li class="{{ if and $curriculum (or ($curriculum.IsAncestor $currentNode) (eq $curriculum $currentNode)) }}parent{{ end }}{{ if eq $curriculum $currentNode }} active{{ end }} has-sub-menu">
+      <a href="{{ with $curriculum }}{{ .RelPermalink }}{{ else }}/curriculum/{{ end }}">系统课程 <span class="menu-count">7 阶段</span></a>
       <ul class="sub-menu course-stages">
-        {{ range sort $curriculum.Sections "Weight" }}
+        {{ with $curriculum }}
+        {{ range sort .Sections "Weight" }}
         <li class="{{ if or (eq . $currentNode) (.IsAncestor $currentNode) }}active{{ end }}">
           <a href="{{ .RelPermalink }}"><span>{{ printf "%02d" .Params.stage }}</span>{{ .Params.shortTitle }}</a>
         </li>
         {{ end }}
+        {{ end }}
       </ul>
     </li>
+    <li class="menu-divider"><span>主线专题</span></li>
+    <li class="{{ if eq .Section "kubernetes" }}active{{ end }}"><a href="/kubernetes/">K8s · list-watch</a></li>
+    <li class="{{ if or (eq .RelPermalink "/ai-systems/minimind/") (hasPrefix .RelPermalink "/ai-systems/minimind/") }}active{{ end }}"><a href="/ai-systems/minimind/">MiniMind · 并行</a></li>
+    <li class="{{ if or (hasPrefix .RelPermalink "/ai-systems/rl") (hasPrefix .RelPermalink "/ai-systems/opsd") (eq .RelPermalink "/ai-systems/rl-tutorial/") }}active{{ end }}"><a href="/ai-systems/rl/">RL · 算法 · OPSD</a></li>
+    <li class="{{ if or (eq .Section "transformer") (eq .Section "math_foundation") }}active{{ end }}"><a href="/transformer/">Transformer · 数学</a></li>
     <li class="menu-divider"><span>实践与索引</span></li>
     <li class="{{ if eq .Section "projects" }}active{{ end }}"><a href="/projects/">项目实验</a></li>
     <li class="{{ if eq .RelPermalink "/roadmap/" }}active{{ end }}"><a href="/roadmap/">完整路线图</a></li>

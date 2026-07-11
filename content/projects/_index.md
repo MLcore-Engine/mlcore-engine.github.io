@@ -1,11 +1,11 @@
 ---
-title: "Projects"
+title: "项目实验"
 date: 2026-07-10
 weight: 30
 description: "可运行工程实践与复盘：AI 应用、Kubernetes 控制器和平台工程实验"
 ---
 
-这个栏目只放可运行、可复盘的工程实践，不把未完成实验包装成成果。主线仍然放在教程和技术笔记里：AI Systems、Kubernetes、Go & Systems、Linux & CS Foundation。
+这个栏目只放可运行、可复盘的工程实践。主线课程仍在 [系统课程](/curriculum/)；Kubernetes 控制器实验已并入 [K8s · list-watch](/kubernetes/)。
 
 <div class="project-grid">
   <a class="project-card project-card-featured" href="/projects/learn-english-player/">
@@ -14,10 +14,10 @@ description: "可运行工程实践与复盘：AI 应用、Kubernetes 控制器�
     <p>看视频学英语桌面应用。重点不是 UI，而是 Electron 安全边界、视频流、OCR、LLM/TTS、SQLite 和 SRS 学习闭环。</p>
     <div class="tech-row"><span>Electron</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>StepFun</span></div>
   </a>
-  <a class="project-card" href="/projects/go-listwatch/">
+  <a class="project-card" href="/kubernetes/go-listwatch/">
     <span class="project-kicker">Kubernetes Internals · Go</span>
     <h3>go-listwatch</h3>
-    <p>从 raw LIST/WATCH 到 controller-runtime 的可运行实验，用代码解释 Informer 和 Operator 的内部数据流。</p>
+    <p>从 raw LIST/WATCH 到 controller-runtime 的可运行实验，已并入 Kubernetes 专题。</p>
     <div class="tech-row"><span>Go</span><span>client-go</span><span>Informer</span><span>workqueue</span></div>
   </a>
 </div>

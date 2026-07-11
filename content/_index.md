@@ -23,6 +23,26 @@ description: "从计算机系统到 AI 系统，用原理、源码和项目建�
 
 {{< curriculum-map >}}
 
+## 三条深入路径
+
+<div class="focus-grid">
+  <a href="/curriculum/03-distributed-systems/">
+    <span>API → CACHE → RECONCILE</span>
+    <h3>K8s · list-watch</h3>
+    <p>把 LIST/WATCH、Informer、workqueue 和 go-listwatch 实验放回同一条控制面路径。</p>
+  </a>
+  <a href="/curriculum/05-distributed-training/">
+    <span>DP → FSDP → TP → PP</span>
+    <h3>MiniMind · 并行</h3>
+    <p>从单卡前向出发，理解数据并行、显存切分、张量并行与流水线并行的取舍。</p>
+  </a>
+  <a href="/curriculum/06-reinforcement-learning/">
+    <span>BELLMAN → PPO/GRPO → OPSD</span>
+    <h3>RL · 算法 · OPSD</h3>
+    <p>经典 RL 骨架，接上 MiniMind 后训练算法，再进入 On-Policy Self-Distillation。</p>
+  </a>
+</div>
+
 ## 为什么这样组织
 
 <div class="principle-grid">
@@ -36,30 +56,10 @@ description: "从计算机系统到 AI 系统，用原理、源码和项目建�
   </div>
   <div class="principle-card">
     <span>03</span><h3>项目是验证场</h3>
-    <p>MiniMind、go-listwatch、RL-frame、LeetCUDA 等项目不是作品陈列，而是用来验证知识是否真正掌握。</p>
+    <p>MiniMind、go-listwatch、OPSD 研究笔记等不是作品陈列，而是用来验证知识是否真正掌握。</p>
   </div>
-</div>
-
-## 当前重点专题
-
-<div class="focus-grid">
-  <a href="/ai-systems/minimind/">
-    <span>MODEL → TRAINING → PARALLELISM</span>
-    <h3>MiniMind 端到端解析</h3>
-    <p>从数据、模型前向和 loss，一直进入 DDP、FSDP、TP、PP 与 3D 并行。</p>
-  </a>
-  <a href="/kubernetes/">
-    <span>API → CACHE → RECONCILE</span>
-    <h3>Kubernetes 控制器机制</h3>
-    <p>把 LIST/WATCH、Informer、workqueue 和 Operator 放回完整控制面理解。</p>
-  </a>
-  <a href="/ai-systems/rl/">
-    <span>BELLMAN → ACTOR-CRITIC → RLHF</span>
-    <h3>强化学习与 LLM 后训练</h3>
-    <p>从经典 RL 数学骨架，进入 PPO、GRPO、rollout 与分布式训练系统。</p>
-  </a>
 </div>
 
 ## 内容质量标准
 
-本站的深度文章至少回答五个问题：系统解决什么问题？边界在哪里？核心数据怎样流动？源码调用链是什么？如何通过实验验证？没有完成这些部分的内容会明确标记为“提纲”或“建设中”。
+本站的深度文章至少回答五个问题：系统解决什么问题？边界在哪里？核心数据怎样流动？源码调用链是什么？如何通过实验验证？没有完成这些部分的内容会明确标记为「提纲」或「建设中」。

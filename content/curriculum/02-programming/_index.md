@@ -28,7 +28,9 @@ status: "持续建设"
 
 ## 项目连接
 
-`go-listwatch` 会把接口、goroutine、channel、队列和状态同步放进同一个可运行系统。
+[go-listwatch](/kubernetes/go-listwatch/) 会把接口、goroutine、channel、队列和状态同步放进同一个可运行系统（已并入 [阶段 03 / Kubernetes 专题](/curriculum/03-distributed-systems/)）。
+
+刷题算法留在本阶段，不并入强化学习主线。
 
 ## 阶段验收
 

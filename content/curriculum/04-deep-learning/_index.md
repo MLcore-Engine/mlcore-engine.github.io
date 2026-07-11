@@ -9,7 +9,14 @@ status: "重点建设"
 
 ## 这一阶段解决什么
 
-从矩阵运算、概率分布和梯度下降开始，构造一个可以训练、可以自回归生成的 Transformer，并把每一步映射到 MiniMind 源码。
+从矩阵运算、概率分布和梯度下降开始，构造一个可以训练、可以自回归生成的 Transformer，并把每一步映射到 MiniMind 源码。读完本阶段后，直接进入 [06 强化学习](/curriculum/06-reinforcement-learning/)，把 policy / value / advantage 接到 LLM token 级训练。
+
+## 推荐阅读顺序
+
+1. [数学基础：信息量、熵、KL](/math_foundation/) — 为交叉熵与 DPO/KL 打底
+2. [Transformer 基础](/transformer/) — 线性层、采样、量化、熵
+3. [MiniMind：模型与训练闭环](/ai-systems/minimind/) — Embedding → Attention → loss → 推理
+4. （可选）[算法中的动态规划](/algorithm/dynamic-programmnig/) — 与后续 RL 值迭代对照
 
 ## 学习单元
 
@@ -25,6 +32,11 @@ status: "重点建设"
 - [Transformer 与推理](/transformer/)
 - [MiniMind：小模型读懂完整训练链路](/ai-systems/minimind/)
 - [机器学习数学](/math_foundation/)
+
+## 下一阶段
+
+- [05 大模型分布式训练](/curriculum/05-distributed-training/) — DP / FSDP / TP / PP
+- [06 强化学习与 LLM 后训练](/curriculum/06-reinforcement-learning/) — 经典 RL → PPO/GRPO → OPSD
 
 ## 阶段验收
 

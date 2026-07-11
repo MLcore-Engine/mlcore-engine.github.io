@@ -9,7 +9,21 @@ status: "重点建设"
 
 ## 这一阶段解决什么
 
-当模型或训练状态放不进一张 GPU 时，需要明确“切什么、复制什么、通信什么”。本阶段从 MiniMind 的真实张量形状出发，再进入可运行的 FSDP2、TP、PP 和 3D 并行实验。
+当模型或训练状态放不进一张 GPU 时，需要明确「切什么、复制什么、通信什么」。本阶段从 MiniMind 的真实张量形状出发，再进入 FSDP、TP、PP 和 3D 并行。
+
+## 实现边界（必读）
+
+- MiniMind 主仓当前真实落地：单机训练与 **DDP**
+- TP / PP / EP / FSDP 文章：基于真实模型形状的**教学扩展与设计讲解**，不代表主仓已全部实现
+- 可运行教学实验以 `ministeptron-edu` 等工程为补充；文章会区分「当前实现 / 教学实验 / 架构设计」
+
+## 推荐阅读顺序
+
+1. [MiniMind 总览](/ai-systems/minimind/) — 先建立单卡前向心智模型
+2. [DP、TP、PP、EP 并行策略](/ai-systems/minimind/parallelism/) — 四种切分各自切什么
+3. [FSDP、ZeRO 与 3D 并行](/ai-systems/minimind/fsdp-and-3d-parallel/) — 显存切分与组合并行
+
+建议心智顺序：**DP → FSDP/ZeRO → TP → PP → DP×TP×PP**。
 
 ## 学习单元
 
@@ -20,13 +34,6 @@ status: "重点建设"
 5. PP：切层、micro-batch、schedule 与 bubble
 6. DeviceMesh 与 DP × TP × PP 组合
 7. checkpoint、容错、性能与拓扑
-
-## 深度项目
-
-- [MiniMind 并行策略解析](/ai-systems/minimind/parallelism/)
-- [FSDP、ZeRO 与 3D 并行](/ai-systems/minimind/fsdp-and-3d-parallel/)
-
-代码实验以 `ministeptron-edu` 为实现依据；MiniMind 主仓的 DDP 与模型结构作为基线。文章必须明确区分“当前实现”“教学实验”和“架构设计”。
 
 ## 阶段验收
 

@@ -9,7 +9,16 @@ status: "重点建设"
 
 ## 这一阶段解决什么
 
-Kubernetes 不是 YAML 集合，而是一个以声明式状态和控制循环为核心的分布式系统。本阶段把 LIST/WATCH 放回 apiserver、etcd、缓存和控制器的完整链路。
+Kubernetes 不是 YAML 集合，而是一个以声明式状态和控制循环为核心的分布式系统。LIST/WATCH 必须放回 apiserver、etcd、缓存和控制器的完整链路。
+
+## 学习路径（list-watch 与 K8s 一体）
+
+按下面顺序读，不要把 list-watch 当成孤立概念：
+
+1. [Kubernetes 与控制器系统总览](/kubernetes/) — 对象、API、控制面心智模型
+2. [Kubernetes 安装与基础](/kubernetes/installation/) — 本地环境
+3. [LIST/WATCH、Informer 与 workqueue](/kubernetes/list-watch-informer/) — 协议与缓存机制
+4. [go-listwatch 可运行实验](/kubernetes/go-listwatch/) — raw → Reflector → Informer → Operator
 
 ## 学习单元
 
@@ -19,11 +28,6 @@ Kubernetes 不是 YAML 集合，而是一个以声明式状态和控制循环为
 4. Reflector、DeltaFIFO、Indexer、Informer
 5. workqueue、reconcile、finalizer、ownerReference
 6. Operator、调度器与 AI 训练任务控制面
-
-## 深度项目
-
-- [go-listwatch：从事件到控制循环](/projects/go-listwatch/)
-- [Kubernetes 与控制器专题](/kubernetes/)
 
 ## 阶段验收
 

@@ -60,8 +60,7 @@ class MiniMindForCausalLM(PreTrainedModel, GenerationMixin):
 | `E`   | `num_experts`         | `4`    |
 | `K`   | `num_experts_per_tok` | `1`    |
 
-
-？
+为什么 `intermediate_size=2432`：
 
 ```text
 I = ceil(hidden_size * pi / 64) * 64
@@ -70,8 +69,6 @@ I = ceil(hidden_size * pi / 64) * 64
   = 38 * 64
   = 2432
 ```
-
-为什么 `intermediate_size=2432`
 
 ### 1.1 Dense MiniMind 的前向路径
 

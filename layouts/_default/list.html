@@ -1,0 +1,10 @@
+{{- define "main" -}}
+{{- partial "stage-bar.html" . -}}
+<h1>{{ .Title }}</h1>
+{{- with .Description -}}
+<p class="page-lede">{{ . }}</p>
+{{- end -}}
+{{- .Content -}}
+{{- partial "edit-meta.html" . -}}
+{{- partial "pagination.html" . -}}
+{{- end -}}

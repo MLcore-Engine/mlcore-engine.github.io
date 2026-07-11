@@ -1,0 +1,31 @@
+{{/* Stage / status / next-prev context bar for course pages */}}
+{{- $stage := .Params.stage -}}
+{{- $status := .Params.status -}}
+{{- $type := .Params.type -}}
+{{- if or $stage $status $type -}}
+<nav class="stage-bar" aria-label="内容定位">
+  {{- if $stage -}}
+  {{- $curriculum := .Site.GetPage "/curriculum" -}}
+  {{- $stagePage := false -}}
+  {{- with $curriculum -}}
+    {{- range .Sections -}}
+      {{- if eq .Params.stage $stage -}}
+        {{- $stagePage = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  <a class="stage-bar-stage" href="{{ with $stagePage }}{{ .RelPermalink }}{{ else }}/curriculum/{{ end }}">
+    阶段 {{ printf "%02d" $stage }}{{ with $stagePage }} · {{ .Params.shortTitle }}{{ end }}
+  </a>
+  {{- end -}}
+  {{- if $type -}}
+  <span class="stage-bar-chip">{{ $type }}</span>
+  {{- end -}}
+  {{- if $status -}}
+  <span class="stage-bar-chip stage-bar-status">{{ $status }}</span>
+  {{- end -}}
+  {{- with .Params.prerequisites -}}
+  <span class="stage-bar-meta">前置：{{ delimit . " · " }}</span>
+  {{- end -}}
+</nav>
+{{- end -}}
