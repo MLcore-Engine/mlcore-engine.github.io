@@ -1,7 +1,7 @@
 baseURL = "https://mlcore-engine.github.io/"
 languageCode = "zh-cn"
 DefaultContentLanguage = "zh-cn"
-title = "高新 | AI Infra / LLM Systems Engineer"
+title = "高新的系统学习手册"
 theme = "techdoc"
 
 hasCJKLanguage = true
@@ -9,21 +9,22 @@ metaDataFormat = "yaml"
 
 # 启用网站地图
 enableRobotsTXT = true
-enableGitInfo = true  # 使用Git信息作为lastmod
+# 新站点首次提交前不能读取 Git lastmod；发布后也使用文章 front matter 管理更新时间。
+enableGitInfo = false
 
 [params]
     # 基本信息
-    description = "AI Infra / LLM Systems Engineer，专注 AI 平台工程、Kubernetes 控制器、GPU 资源调度、LLM 训练与推理系统。"
+    description = "从计算机基础、算法与 Kubernetes，到 Transformer、强化学习和大模型并行训练的系统化教程。"
     keywords = "AI Infra, LLM Systems, Kubernetes, client-go, Golang, PyTorch, Transformer, RLHF, GPU, Electron"
     author = "高新"
-    
+
     # 文档仓库
     github_repository = "https://github.com/mlcore-engine/mlcore-engine"
-    
+
     # Documentation Menu section
     # Menu style settings
     menu_style = "slide-menu" # "open-menu" or "slide-menu"
-    
+
     # Theme settings section
     # Theme color
     custom_font_color = "#ffffff"  # 白色字体
@@ -34,7 +35,7 @@ enableGitInfo = true  # 使用Git信息作为lastmod
     dateformat = "2006-01-02" # 使用中文习惯的日期格式
 
     # Open Graph settings
-    title = "高新 | AI Infra / LLM Systems Engineer" 
+    title = "高新的系统学习手册"
     images = ["home/me.png"] # Open graph images
 
     # path name excluded from documentation menu
@@ -49,8 +50,7 @@ enableGitInfo = true  # 使用Git信息作为lastmod
         "others",
         "learn_english",
         "learn_cs",
-        "math_foundation",
-        "transformer",
+        "exercise",
     ]
 
 # Sitemap配置

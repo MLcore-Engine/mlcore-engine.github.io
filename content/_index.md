@@ -1,18 +1,18 @@
 ---
-title: "高新 | AI Infra / LLM Systems Engineer"
+title: "高新的系统学习手册"
 date: 2026-07-10
-description: "AI 平台工程、Kubernetes 控制器、LLM 训练与推理系统学习实践"
+description: "系统学习计算机、Kubernetes、Transformer、分布式训练与强化学习"
 ---
 
 <section class="hero-panel">
   <div class="hero-copy">
-    <p class="eyebrow">AI Infra · Cloud Native · LLM Systems</p>
-    <h1>把 AI 平台工程、Kubernetes 控制器和 LLM 训练系统拆开、实现、讲清楚。</h1>
-    <p class="hero-subtitle">我关注的不是“调用一个模型接口”，而是从 GPU / 容器 / 控制器 / 训练算法 / 推理服务到真实产品闭环的工程链路。</p>
+    <p class="eyebrow">Computer Systems · Deep Learning · Learning by Building</p>
+    <h1>从计算机系统到大模型训练，建立一套能推导、能读代码、能运行的知识体系。</h1>
+    <p class="hero-subtitle">围绕“概念 → 数学 → 代码 → 实验”组织内容，把算法、Kubernetes、Transformer、MiniMind、分布式训练与强化学习连成一条主线。</p>
     <div class="hero-actions">
-      <a href="/ai-systems/">看 AI Systems 路线</a>
-      <a href="/ai-systems/rl-tutorial/">看强化学习教程</a>
-      <a href="/kubernetes/">看 Kubernetes 实践</a>
+      <a href="/roadmap/">从学习路线开始</a>
+      <a href="/ai-systems/rl/">学习强化学习</a>
+      <a href="/ai-systems/minimind/">深入 MiniMind</a>
     </div>
   </div>
   <div class="hero-card">
@@ -51,18 +51,18 @@ description: "AI 平台工程、Kubernetes 控制器、LLM 训练与推理系统
 ## 学习路线与技术深度
 
 <div class="project-grid">
-  <a class="project-card project-card-featured" href="/ai-systems/rl-tutorial/">
+  <a class="project-card project-card-featured" href="/ai-systems/rl/">
     <span class="project-kicker">RL Tutorial · PPO / GRPO</span>
     <h3>强化学习教程</h3>
     <p>从 MDP、Bellman、TD、Q-learning 一路推到 Policy Gradient、Actor-Critic、PPO/GAE，再连接到 LLM RLHF/GRPO 的 logprob、mask、reward 和 advantage。</p>
     <div class="tech-row"><span>RL</span><span>Bellman</span><span>PPO</span><span>GAE</span><span>GRPO</span><span>PyTorch</span></div>
   </a>
 
-  <a class="project-card" href="/ai-systems/minimind-training-notes/">
+  <a class="project-card" href="/ai-systems/minimind/">
     <span class="project-kicker">LLM Training · Code Reading</span>
-    <h3>MiniMind 训练链路学习笔记</h3>
-    <p>基于 MiniMind 源码做学习和复现笔记，串起 pretrain、SFT、DPO、GRPO、PPO 的目标函数、mask、rollout、advantage 与代码锚点。</p>
-    <div class="tech-row"><span>PyTorch</span><span>RLHF</span><span>GRPO</span><span>PPO</span><span>Loss Mask</span></div>
+    <h3>MiniMind 与分布式训练</h3>
+    <p>从 dataset、Transformer 前向、预训练与推理，一路进入 DP/DDP、FSDP/ZeRO、TP、PP 和 3D 并行。</p>
+    <div class="tech-row"><span>PyTorch</span><span>DDP</span><span>FSDP</span><span>TP</span><span>PP</span></div>
   </a>
 
   <a class="project-card" href="/transformer/">

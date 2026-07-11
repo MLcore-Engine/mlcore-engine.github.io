@@ -1,29 +1,35 @@
 ---
-title: "Kubernetes"
-date: 2026-07-10
-weight: 2
-description: "Kubernetes 控制面、调度、Operator、GPU 资源和云原生平台工程实践"
+title: "Kubernetes 与控制器系统"
+description: "把 LIST/WATCH、Informer、workqueue、Operator 与 Kubernetes 控制面放在一起学习"
+weight: 30
 ---
 
-这个栏目服务于 AI 平台工程：Kubernetes 不只是部署工具，而是资源抽象、控制循环和平台能力的基础。学习时优先抓住对象模型、事件流、缓存、队列、reconcile 和状态回写。
+# Kubernetes 与控制器系统
 
-## 学习主线
+Kubernetes 不只是容器命令集合，它是一套以声明式对象、持续观察和控制循环为核心的分布式系统。LIST/WATCH 必须放在 Kubernetes 控制面语境中理解。
 
-<div class="learning-path">
-  <div><strong>1. 基础对象与集群</strong><span>Pod、Deployment、Service、Ingress、ConfigMap、Secret、kubeadm 基础环境。</span></div>
-  <div><strong>2. 控制器机制</strong><span>LIST/WATCH、Reflector、DeltaFIFO、Indexer、SharedInformer、workqueue。</span></div>
-  <div><strong>3. Operator 工程</strong><span>CRD、controller-runtime、status、condition、finalizer、幂等 reconcile。</span></div>
-  <div><strong>4. AI 平台场景</strong><span>GPU 资源、训练任务、推理服务、队列调度、多租户隔离。</span></div>
-</div>
+## 学习顺序
 
-## 当前入口
+1. **对象与 API**：GVK/GVR、metadata、spec/status、resourceVersion。
+2. **存储与观察**：etcd、LIST 初始快照、WATCH 增量事件及断线恢复。
+3. **本地缓存**：Reflector → DeltaFIFO → Indexer → SharedInformer。
+4. **控制循环**：事件 handler 只入队 key，worker 从缓存读对象并 reconcile。
+5. **Operator**：CRD、controller-runtime、finalizer、ownerReference、状态与幂等。
+6. **AI 平台实践**：训练任务、GPU 调度、推理服务与资源控制器。
 
-- [Kubernetes 安装实验记录](/kubernetes/installation/)
-- [go-listwatch: 用可运行实验理解 Informer](/projects/go-listwatch/)
+```text
+etcd → kube-apiserver → LIST/WATCH → Reflector → DeltaFIFO → Indexer
+                                                        ↓
+                                            event handler → workqueue
+                                                               ↓
+                                                     worker → reconcile
+                                                               ↓
+                                                       写回 apiserver
+```
 
-## 需要补强
+## 教程入口
 
-1. 把安装记录拆成容器运行时、网络插件、kubeadm 初始化、常见故障四篇，避免一页堆命令。
-2. 增加 controller-runtime cache/client 行为与常见坑。
-3. 增加 GPU Operator、NVIDIA device plugin、MIG/vGPU 的平台抽象笔记。
-4. 增加 Volcano / Kueue / Ray / Kubeflow 的训练调度对比。
+- [Kubernetes 安装与基础](./installation/)
+- [LIST/WATCH、Informer 与 workqueue](./list-watch-informer/)
+
+学习完成的标准不是背出组件名，而是能解释：为什么 handler 不直接做业务、为什么 reconcile 必须幂等、缓存与 apiserver 读写为什么要分开。
