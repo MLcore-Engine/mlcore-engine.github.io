@@ -1,6 +1,6 @@
 ---
 title: "高新 | AI 平台与基础设施工程师"
-description: "高新的个人主页：AI 平台、Kubernetes、分布式训练、LLM 工程与项目实践"
+description: "高新的个人主页与 LEP（Learn English Player）项目介绍：本地优先的 AI 英语学习桌面应用"
 ---
 
 <section class="profile-header">
@@ -12,22 +12,17 @@ description: "高新的个人主页：AI 平台、Kubernetes、分布式训练�
     <p class="profile-summary">关注 Kubernetes 控制器、GPU 调度、分布式训练和 LLM 工程。喜欢把原理、源码和真实项目连成一条可验证、可复用的路径。</p>
     <div class="profile-actions">
       <a class="profile-primary" href="/resume/">个人简历</a>
-      <a href="/projects/">项目</a>
-      <a href="/curriculum/">学习手册</a>
+      <a href="/projects/learn-english-player/">LEP 项目</a>
     </div>
   </div>
 </section>
 
 <section class="home-section">
-  <h2>正在做</h2>
+  <h2>项目</h2>
   <ul class="home-list">
     <li>
       <strong><a href="/projects/learn-english-player/">LEP · Learn English Player</a></strong>
       <p>本地优先的英语学习桌面应用，把视频、字幕、OCR、AI 讲解、离线听写和 SM-2 复习放进一个完整闭环。</p>
-    </li>
-    <li>
-      <strong><a href="/curriculum/">MLCore 系统学习手册</a></strong>
-      <p>从计算机系统、Kubernetes 到 Transformer、分布式训练和强化学习，按依赖关系组织原理、源码与实验。</p>
     </li>
   </ul>
 </section>

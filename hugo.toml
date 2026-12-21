@@ -1,8 +1,9 @@
 baseURL = "https://gx0426.org/"
 languageCode = "zh-cn"
 DefaultContentLanguage = "zh-cn"
-title = "高新的系统学习手册"
+title = "高新 · LEP 项目与个人主页"
 theme = "techdoc"
+disableKinds = ["section", "taxonomy", "term"]
 
 hasCJKLanguage = true
 metaDataFormat = "yaml"
@@ -14,12 +15,12 @@ enableGitInfo = false
 
 [params]
     # 基本信息
-    description = "从计算机基础、算法与 Kubernetes，到 Transformer、强化学习和大模型并行训练的系统化教程。"
-    keywords = "AI Infra, LLM Systems, Kubernetes, client-go, Golang, PyTorch, Transformer, RLHF, GPU, Electron"
+    description = "高新的个人主页与 LEP（Learn English Player）项目介绍：本地优先的 AI 英语学习桌面应用。"
+    keywords = "LEP, Learn English Player, Electron, React, TypeScript, LLM, OCR, SQLite, AI 平台, Kubernetes"
     author = "高新"
 
     # 文档仓库
-    github_repository = "https://github.com/mlcore-engine/mlcore-engine"
+    github_repository = "https://github.com/MLcore-Engine/learn-player"
 
     # Documentation Menu section
     # Menu style settings
@@ -35,7 +36,7 @@ enableGitInfo = false
     dateformat = "2006-01-02" # 使用中文习惯的日期格式
 
     # Open Graph settings
-    title = "高新的系统学习手册"
+    title = "高新 · LEP 项目与个人主页"
     images = ["home/me.png"] # Open graph images
 
     # path name excluded from documentation menu

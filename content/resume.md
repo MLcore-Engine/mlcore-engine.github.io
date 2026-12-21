@@ -59,15 +59,6 @@ AI 平台与基础设施工程师，拥有 Kubernetes、GPU 资源调度、分�
   <p><a href="/projects/learn-english-player/">项目详情</a> · <a href="https://github.com/MLcore-Engine/learn-player">GitHub</a></p>
 </section>
 
-<section class="resume-item">
-  <div class="resume-item-head"><h3>MLcore-Engine</h3><span>持续迭代</span></div>
-  <p class="resume-item-role">Go / Kubernetes / AI Platform</p>
-  <ul>
-    <li>轻量化 AI 开发平台，覆盖模型训练、微调、部署和数据集管理。</li>
-    <li>沉淀 Kubernetes 控制器、GPU 调度和分布式训练相关工程实践。</li>
-  </ul>
-</section>
-
 ## 技术栈
 
 <div class="skill-grid">
