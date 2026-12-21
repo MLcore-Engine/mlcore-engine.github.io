@@ -45,29 +45,6 @@ AI 平台与基础设施工程师，拥有 Kubernetes、GPU 资源调度、分�
   </ul>
 </section>
 
-## 项目经历
-
-<section class="resume-item resume-project">
-  <div class="resume-item-head"><h3>LEP · Learn English Player</h3><span>2026</span></div>
-  <p class="resume-item-role">Electron / React / TypeScript / SQLite</p>
-  <ul>
-    <li>本地优先的英语学习桌面应用，覆盖视频播放、交互式字幕、OCR、AI 讲解、离线听写、MDX 词典和 SM-2 间隔复习。</li>
-    <li>设计 Main / Preload / Renderer 进程边界与 IPC 白名单，使用 safeStorage 保护 API Key，SQLite 作为学习数据单一来源。</li>
-    <li>实现 HTTP Range 视频服务、FFmpeg 单句提取、语境化讲解缓存和 schema 7 增量迁移。</li>
-    <li>建立 75 个测试套件、550 项测试，发布 macOS ARM64 / Intel / Windows 三平台安装包。</li>
-  </ul>
-  <p><a href="/projects/learn-english-player/">项目详情</a> · <a href="https://github.com/MLcore-Engine/learn-player">GitHub</a></p>
-</section>
-
-## 技术栈
-
-<div class="skill-grid">
-  <div><strong>云原生</strong><p>Kubernetes · Docker · 控制器 · GPU 调度</p></div>
-  <div><strong>AI 平台</strong><p>模型部署 · 推理服务 · RAG · 分布式训练</p></div>
-  <div><strong>语言</strong><p>Go · Python · TypeScript</p></div>
-  <div><strong>桌面与数据</strong><p>Electron · React · SQLite · FFmpeg</p></div>
-</div>
-
 ## 教育背景
 
 - **硕士** · 哈尔滨工程大学 · 机械工程 · 2015.09 — 2018.07
