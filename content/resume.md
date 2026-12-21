@@ -18,11 +18,11 @@ AI 平台与基础设施工程师，拥有 Kubernetes、GPU 资源调度、分�
 ## 工作经历
 
 <section class="resume-item">
-  <div class="resume-item-head"><h3>TGQS</h3><span>2023.01 — 至今</span></div>
+  <div class="resume-item-head"><h3>StepFun（阶跃星辰）</h3><span>2023.01 — 至今</span></div>
   <p class="resume-item-role">云平台开发工程师</p>
   <ul>
-    <li>负责 AI 平台与推理服务开发，支持模型部署、服务化和平台管理能力建设。</li>
-    <li>基于 RAG 与模型微调技术搭建智能问答系统。</li>
+    <li>负责 AI Infra ToB 产品开发，聚焦推理平台与训练平台相关能力建设。</li>
+    <li>参与模型部署、推理服务、资源调度及训练平台管理等功能开发。</li>
     <li>参与 Kubernetes 集群升级、维护和云原生基础设施实践。</li>
   </ul>
 </section>

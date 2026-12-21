@@ -32,7 +32,7 @@ description: "高新的个人主页与 LEP（Learn English Player）项目介绍
   <ul class="home-timeline">
     <li>
       <span class="timeline-period">2023 — 至今</span>
-      <div><strong>TGQS · 云平台开发工程师</strong><p>AI 平台、推理服务、Kubernetes 集群与云原生基础设施。</p></div>
+      <div><strong>StepFun · 云平台开发工程师</strong><p>AI Infra ToB 产品开发，聚焦推理平台与训练平台建设。</p></div>
     </li>
     <li>
       <span class="timeline-period">2020 — 2022</span>
