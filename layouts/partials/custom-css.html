@@ -413,6 +413,100 @@ nav#TableOfContents {
 nav#TableOfContents ul { margin: 0; padding-left: 1.1em; }
 nav#TableOfContents li { margin: 0.2em 0; font-size: 14px !important; }
 
+/* Personal homepage and resume: intentionally quiet and single-column. */
+.profile-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 12px 0 36px;
+  border-bottom: 1px solid var(--line);
+}
+.profile-avatar {
+  width: 132px;
+  height: 132px;
+  flex: 0 0 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.profile-intro { min-width: 0; }
+.profile-eyebrow {
+  margin: 0 0 8px !important;
+  color: var(--blue) !important;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 11px !important;
+  letter-spacing: .08em;
+}
+.profile-intro h1 { margin: 0 0 4px; font-size: clamp(32px, 5vw, 46px) !important; }
+.profile-role { margin: 0 0 12px !important; color: var(--navy) !important; font-size: 18px !important; font-weight: 600; }
+.profile-summary { max-width: 680px; color: var(--muted) !important; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.profile-actions a {
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--navy) !important;
+  text-decoration: none !important;
+  font-size: 14px;
+}
+.profile-actions a:hover { border-color: var(--blue); color: var(--blue) !important; }
+.profile-actions .profile-primary { background: var(--navy); border-color: var(--navy); color: #fff !important; }
+.profile-actions .profile-primary:hover { background: var(--blue); border-color: var(--blue); }
+.home-section { margin-top: 38px; }
+.home-section h2 { margin-top: 0; }
+.home-list,
+.home-timeline { list-style: none; margin: 0; padding: 0; }
+.home-list > li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.home-list > li:last-child { border-bottom: 0; }
+.home-list p { margin: 4px 0 0; color: var(--muted); }
+.home-timeline > li {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.home-timeline > li:last-child { border-bottom: 0; }
+.timeline-period { color: var(--muted); font-family: "SF Mono", Menlo, monospace; font-size: 12px; padding-top: 3px; }
+.home-timeline p { margin: 3px 0 0; color: var(--muted); }
+.home-contact { padding-bottom: 24px; }
+
+.resume-header { padding: 8px 0 26px; border-bottom: 1px solid var(--line); }
+.resume-header h1 { margin-bottom: 4px; }
+.resume-role { margin: 0 0 6px !important; color: var(--navy) !important; font-size: 19px !important; font-weight: 600; }
+.resume-focus { margin: 0 0 10px !important; color: var(--muted) !important; }
+.resume-contact { margin: 0 !important; font-size: 14px !important; }
+.resume-item { margin: 22px 0 30px; }
+.resume-item-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.resume-item-head h3 { margin: 0; padding: 0; border: 0; font-size: 19px !important; }
+.resume-item-head span { flex-shrink: 0; color: var(--muted); font-family: "SF Mono", Menlo, monospace; font-size: 12px; }
+.resume-item-role { margin: 3px 0 8px !important; color: var(--blue) !important; font-weight: 600; }
+.resume-item ul { margin: 0; padding-left: 1.25em; }
+.resume-project { padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px; background: #f8fafc; }
+.skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.skill-grid > div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 7px; }
+.skill-grid p { margin: 4px 0 0 !important; color: var(--muted); font-size: 14px !important; }
+
+@media (max-width: 700px) {
+  .profile-header { flex-direction: column; gap: 20px; }
+  .profile-avatar { width: 104px; height: 104px; flex-basis: 104px; }
+  .home-timeline > li { grid-template-columns: 1fr; gap: 2px; }
+  .resume-item-head { align-items: flex-start; flex-direction: column; gap: 2px; }
+  .skill-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .sidebar,
+  .profile-actions,
+  .edit-meta,
+  .pagination,
+  .table-of-contents { display: none !important; }
+  body { background: #fff !important; font-size: 12px !important; }
+  main { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  .resume-item { break-inside: avoid; }
+  a { color: var(--ink) !important; }
+}
+
 @media (max-width: 960px) {
   .content-container { display: block !important; }
   .sidebar {

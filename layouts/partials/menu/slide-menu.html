@@ -7,6 +7,7 @@
   </div>
   <ul>
     <li class="{{ if .IsHome }}active{{ end }}"><a href="{{ .Site.Home.RelPermalink }}">首页</a></li>
+    <li class="{{ if eq .RelPermalink "/resume/" }}active{{ end }}"><a href="/resume/">个人简历</a></li>
     <li class="{{ if and $curriculum (or ($curriculum.IsAncestor $currentNode) (eq $curriculum $currentNode)) }}parent{{ end }}{{ if eq $curriculum $currentNode }} active{{ end }} has-sub-menu">
       <a href="{{ with $curriculum }}{{ .RelPermalink }}{{ else }}/curriculum/{{ end }}">系统课程 <span class="menu-count">7 阶段</span></a>
       <ul class="sub-menu course-stages">

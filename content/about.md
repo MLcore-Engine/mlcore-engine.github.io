@@ -30,5 +30,7 @@ weight: 99
 
 高新，AI 平台与基础设施工程师，关注 Kubernetes 控制器、分布式训练、强化学习系统、GPU 系统和 LLM 训练/推理工程。
 
+完整经历见 [个人简历](/resume/)。
+
 - GitHub: [MLcore-Engine](https://github.com/MLcore-Engine)
 - 邮箱: [gxin0426@126.com](mailto:gxin0426@126.com)

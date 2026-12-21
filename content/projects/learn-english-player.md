@@ -1,79 +1,66 @@
 ---
 title: "LEP: Learn English Player"
-date: 2026-07-10
+date: 2026-12-21
 weight: 1
-description: "Electron + React + TypeScript 的本地优先 AI 学习桌面应用"
+description: "Electron + React + TypeScript 的本地优先 AI 英语学习桌面应用"
 tags: ["Electron", "React", "TypeScript", "LLM", "OCR", "SQLite"]
 ---
 
 # LEP: Learn English Player
 
-LEP 是一个“看视频学英语”的桌面应用：把本地视频、字幕、硬字幕 OCR、AI 讲解、生词库、间隔复习、学习计划和统计放进一个闭环。
+LEP 是一个“看视频学英语”的桌面应用：把本地视频、交互式字幕、硬字幕 OCR、AI 讲解、离线听写、本地词典、生词库和间隔复习放进一个完整闭环。
 
-这个项目适合展示的是产品工程能力：不是只写一个 API 调用，而是把桌面端进程模型、本地数据、视频播放、LLM/Vision/TTS 服务和学习算法连接起来。
+项目当前版本为 **1.3.3**，已发布 macOS ARM64、macOS Intel 和 Windows x64 安装包。
 
 ## 系统边界
 
 ```text
-本地视频 / 字幕
+本地视频 / SRT / VTT
   -> Electron Main Process
-      -> video range server / ffmpeg / frame extractor
-      -> sqlite schema / encrypted config / IPC handlers
-  -> Preload bridge
+      -> HTTP Range video server
+      -> FFmpeg / 单句音频提取
+      -> SQLite / 配置加密 / IPC handlers
+  -> Preload Bridge
       -> channel whitelist / typed API
   -> React Renderer
-      -> video.js player / side panel / review UI / stats
+      -> video.js / 交互式字幕 / 文稿 / 听写 / 复习
   -> StepFun APIs
-      -> chat explanation / vision OCR / TTS
-  -> highlights table
-      -> SM-2 review schedule / query history / summary export
+      -> Chat / Vision OCR / TTS
+  -> SQLite
+      -> highlights / explanation_cache / dictation_attempts
 ```
 
-## 技术亮点
+## 核心能力
 
-### 1. Electron 进程模型与 IPC 边界
+### 视频与字幕
 
-项目把主进程、preload、renderer 拆开：
+- video.js 播放本地视频，主进程提供 HTTP Range 服务。
+- 外挂字幕默认仅英文，支持切换双语；字幕文稿支持同步高亮、搜索、分页和跳转。
+- 当前时间存在字幕时直接提取，不触发 OCR；无字幕时回退到 Vision OCR。
+- FFmpeg 提取单句原声，支持盲听、离线听写和逐词纠错。
 
-- `electron/main.ts` 管理 app 生命周期和窗口。
-- `electron/preload.ts` 通过 `contextBridge` 暴露白名单 API。
-- `electron/ipc/*` 按领域拆分处理器：AI、video、dictionary、pdf、studyPlan、highlights、stories。
-- `src/types/ipc.ts` 维护 renderer 侧可见的 `ElectronAPI` 类型。
+### AI 学习闭环
 
-这让桌面应用不是“renderer 里随便调 Node”，而是有明确安全边界和类型边界。
+- 单词与句子讲解，支持 KK 音标、释义、例句、语法和固定搭配。
+- 语境化讲解缓存区分选中文本、前后句、语言、来源、模型和提示版本。
+- 流式输出使用 generation counter 丢弃过期响应。
+- 本地 MDX 词典提供离线查词，并区分文件缺失、损坏和未找到词条。
 
-### 2. 视频与字幕链路
+### 数据与安全
 
-- 本地视频通过 video.js 播放。
-- 主进程内有 HTTP Range streaming server，解决 Electron 本地视频播放和 seek 的工程问题。
-- 同名 `.srt` / `.vtt` 字幕自动加载。
-- 对硬字幕视频，提取当前帧后走 Vision API OCR，补足无外挂字幕的学习场景。
+- `highlights` 是学习资产的单一数据来源，AI 查询 UPSERT，重复查询累计次数。
+- SM-2 评分直接更新同一行的复习调度。
+- schema 7 新增 `explanation_cache` 与 `dictation_attempts`，增量迁移保留旧数据。
+- preload 只暴露白名单 IPC，API Key 使用 Electron safeStorage 加密保存。
 
-### 3. AI 学习闭环
+## 工程验证
 
-- 单词解释：音标、释义、例句、词根词缀、近义辨析。
-- 句子解释：语法结构、地道翻译、口语化表达。
-- 流式输出：renderer 侧处理 generation counter，避免旧 chunk 污染新请求。
-- TTS：把生成内容转语音，形成听力输入。
+- TypeScript strict 类型检查。
+- 75 个 Jest 测试套件、550 项测试。
+- 真实 BoJack 视频、双语 SRT 和 MDX 词典回归。
+- 生产安装包冒烟测试覆盖字幕、听写、数据库、复习、统计、计划、总结和视频转码。
 
-### 4. SQLite + SM-2 间隔复习
+## 相关链接
 
-`highlights` 表是学习资产的单一数据源：
-
-- 每次 AI 查询都会 UPSERT 到本地库。
-- 重复查询累计 `query_count`，反映真实薄弱点。
-- SM-2 算法根据复习评分更新下次复习时间。
-- 统计页按观看时长、查询次数、复习数量展示长期趋势。
-
-## 我会继续补强的方向
-
-1. 增加架构图：main/preload/renderer/SQLite/StepFun 的调用链。
-2. 增加关键问题复盘：视频端口占用 fallback、IPC channel 扩展规范、打包签名策略。
-3. 增加测试策略：IPC mock、SQLite migration smoke test、renderer type-check。
-4. 增加 demo 截图和 release 产物说明。
-
-## 相关技术栈
-
-<div class="tech-row tech-row-block">
-  <span>Electron</span><span>React</span><span>TypeScript strict</span><span>SQLite</span><span>video.js</span><span>ffmpeg</span><span>StepFun LLM</span><span>Vision OCR</span><span>TTS</span><span>SM-2</span>
-</div>
+- GitHub: [MLcore-Engine/learn-player](https://github.com/MLcore-Engine/learn-player)
+- Release: [v1.3.3](https://github.com/MLcore-Engine/learn-player/releases/tag/v1.3.3)
