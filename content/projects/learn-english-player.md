@@ -6,11 +6,35 @@ description: "Electron + React + TypeScript 的本地优先 AI 英语学习桌�
 tags: ["Electron", "React", "TypeScript", "LLM", "OCR", "SQLite"]
 ---
 
-# LEP: Learn English Player
-
 LEP 是一个“看视频学英语”的桌面应用：把本地视频、交互式字幕、硬字幕 OCR、AI 讲解、离线听写、本地词典、生词库和间隔复习放进一个完整闭环。
 
 项目当前版本为 **1.3.3**，已发布 macOS ARM64、macOS Intel 和 Windows x64 安装包。
+
+主要功能包括：本地视频播放、交互式英文字幕与双语切换、硬字幕 OCR、AI 单句讲解、FFmpeg 单句提取、离线听写、MDX 本地词典、生词库和 SM-2 间隔复习。
+
+## 下载
+
+选择对应系统的安装包：
+
+<div class="project-grid">
+  <a class="project-card" href="https://github.com/MLcore-Engine/learn-player/releases/download/v1.3.3/LEP-1.3.3-arm64.dmg">
+    <span class="project-kicker">macOS · Apple Silicon</span>
+    <h3>ARM64 版</h3>
+    <p>适用于 M 系列芯片 · DMG · 约 132 MB</p>
+  </a>
+  <a class="project-card" href="https://github.com/MLcore-Engine/learn-player/releases/download/v1.3.3/LEP-1.3.3.dmg">
+    <span class="project-kicker">macOS · Intel</span>
+    <h3>Intel 版</h3>
+    <p>适用于 Intel 芯片 · DMG · 约 142 MB</p>
+  </a>
+  <a class="project-card" href="https://github.com/MLcore-Engine/learn-player/releases/download/v1.3.3/LEP-Setup-1.3.3.exe">
+    <span class="project-kicker">Windows · x64</span>
+    <h3>Windows 安装版</h3>
+    <p>适用于 64 位 Windows · EXE · 约 119 MB</p>
+  </a>
+</div>
+
+[查看全部版本与更新日志](https://github.com/MLcore-Engine/learn-player/releases/tag/v1.3.3)
 
 ## 系统边界
 
